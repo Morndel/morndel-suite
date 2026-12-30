@@ -1,0 +1,477 @@
+{
+  "version": "36.5.0",
+  "coreVersion": "36.4.0",
+  "versionCode": 69,
+  "minSdk": 26,
+  "targetSdk": 36,
+  "coreFile": "core/MORNDEL-v36.4.0-Core.html",
+  "coreSha256": "2ee758f0fba6acedfbb92b89734e509360ca6b31e24f4d9c0d32cb3439ef122d",
+  "apps": [
+    {
+      "id": "audio",
+      "flavor": "audio",
+      "capFlavor": "Audio",
+      "name": "MORNDEL Audio",
+      "shortName": "Audio",
+      "icon": "🎧",
+      "packageId": "uk.morndel.audio",
+      "category": "Music & Audio",
+      "tagline": "Global FM/DAB Radio, Live Track Grabber, Offline AI Song Maker + WAV Bounce, Reference Sample Slicer, Studio Jam Pad, 10-Band AudioWorklet DSP EQ, AV Detox Console & Comms.",
+      "themeColor": "#03060f",
+      "accentHex": "#00f5c8",
+      "storagePrefix": "morndel_audio",
+      "isFlagship": false,
+      "defaultTab": "audio",
+      "defaultSub": "radio",
+      "defaultSpace": "audio",
+      "allowedTabs": [
+        "audio"
+      ],
+      "allowedTodaySubs": [],
+      "showFocusTools": false,
+      "showQuickAdd": false,
+      "showDateCalendarJump": false,
+      "navItems": [
+        {
+          "id": "radio",
+          "icon": "📻",
+          "label": "Radio",
+          "tab": "audio",
+          "sub": "radio"
+        },
+        {
+          "id": "lounge",
+          "icon": "🌌",
+          "label": "AV Detox",
+          "tab": "audio",
+          "sub": "lounge"
+        },
+        {
+          "id": "search",
+          "icon": "🔍",
+          "label": "Search",
+          "tab": "audio",
+          "sub": "search"
+        },
+        {
+          "id": "local",
+          "icon": "🎵",
+          "label": "Music",
+          "tab": "audio",
+          "sub": "local"
+        },
+        {
+          "id": "synth",
+          "icon": "🎹",
+          "label": "AI Studio",
+          "tab": "audio",
+          "sub": "synth"
+        },
+        {
+          "id": "eq",
+          "icon": "🎛️",
+          "label": "Sound EQ",
+          "tab": "audio",
+          "sub": "eq"
+        },
+        {
+          "id": "comms",
+          "icon": "📡",
+          "label": "Comms",
+          "tab": "audio",
+          "sub": "comms"
+        }
+      ],
+      "removePermissions": [
+        "android.permission.SCHEDULE_EXACT_ALARM",
+        "com.android.alarm.permission.SET_ALARM",
+        "android.permission.RECEIVE_BOOT_COMPLETED"
+      ]
+    },
+    {
+      "id": "plan",
+      "flavor": "plan",
+      "capFlavor": "Plan",
+      "name": "MORNDEL Plan",
+      "shortName": "Plan",
+      "icon": "🧠",
+      "packageId": "uk.morndel.plan",
+      "category": "Productivity",
+      "tagline": "Focus Mode ON/OFF Cockpit, 9^9 Recursive Working Memory Planner, Present-Day Forward-Floor Calendar, 28-Tone Stoppable Device-Clock Alarms + .ics Export, Habits & Deep Focus Timer.",
+      "themeColor": "#03060f",
+      "accentHex": "#38b6ff",
+      "storagePrefix": "morndel_plan",
+      "isFlagship": false,
+      "defaultTab": "today",
+      "defaultSub": "desk",
+      "defaultSpace": "today",
+      "allowedTabs": [
+        "orbit",
+        "today",
+        "calendar"
+      ],
+      "allowedTodaySubs": [
+        "desk",
+        "pacts"
+      ],
+      "showFocusTools": true,
+      "showQuickAdd": true,
+      "showDateCalendarJump": true,
+      "navItems": [
+        {
+          "id": "orbit",
+          "icon": "🧭",
+          "label": "Focus",
+          "tab": "orbit",
+          "sub": "",
+          "isToggle": true
+        },
+        {
+          "id": "desk",
+          "icon": "🧠",
+          "label": "Plan",
+          "tab": "today",
+          "sub": "desk"
+        },
+        {
+          "id": "calendar",
+          "icon": "📅",
+          "label": "Calendar",
+          "tab": "calendar",
+          "sub": "calendar"
+        },
+        {
+          "id": "alarms",
+          "icon": "⏰",
+          "label": "Alarms",
+          "tab": "calendar",
+          "sub": "alarms"
+        },
+        {
+          "id": "pacts",
+          "icon": "🤝",
+          "label": "Habits",
+          "tab": "today",
+          "sub": "pacts"
+        }
+      ],
+      "removePermissions": [
+        "android.permission.RECORD_AUDIO"
+      ]
+    },
+    {
+      "id": "studio",
+      "flavor": "studio",
+      "capFlavor": "Studio",
+      "name": "MORNDEL Studio",
+      "shortName": "Studio",
+      "icon": "🎨",
+      "packageId": "uk.morndel.studio",
+      "category": "Art & Design",
+      "tagline": "Encrypted Local Notepad with On-Device AI Summary, Drag-Drop Spatial Media Mind-Maps (Images, PDFs, Audio, Video), Clean-Canvas Sketchpad & 1-Tap Markdown/JSON Studio Export.",
+      "themeColor": "#03060f",
+      "accentHex": "#9d7bff",
+      "storagePrefix": "morndel_studio",
+      "isFlagship": false,
+      "defaultTab": "studio",
+      "defaultSub": "notepad",
+      "defaultSpace": "studio",
+      "allowedTabs": [
+        "studio"
+      ],
+      "allowedTodaySubs": [],
+      "showFocusTools": false,
+      "showQuickAdd": false,
+      "showDateCalendarJump": false,
+      "navItems": [
+        {
+          "id": "notepad",
+          "icon": "📝",
+          "label": "Notes",
+          "tab": "studio",
+          "sub": "notepad"
+        },
+        {
+          "id": "mindmap",
+          "icon": "🕸",
+          "label": "Ideas",
+          "tab": "studio",
+          "sub": "mindmap"
+        },
+        {
+          "id": "sketch",
+          "icon": "✏️",
+          "label": "Draw",
+          "tab": "studio",
+          "sub": "sketch"
+        }
+      ],
+      "removePermissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.SCHEDULE_EXACT_ALARM",
+        "com.android.alarm.permission.SET_ALARM",
+        "android.permission.RECEIVE_BOOT_COMPLETED",
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_NOTIFICATION_POLICY"
+      ]
+    },
+    {
+      "id": "games",
+      "flavor": "games",
+      "capFlavor": "Games",
+      "name": "MORNDEL Games",
+      "shortName": "Games",
+      "icon": "🎮",
+      "packageId": "uk.morndel.games",
+      "category": "Games / Casual",
+      "tagline": "22-Activity Whole-Brain AV Detox Arcade + 6 Tactile Offline Games (2048, Lights, Echo, Sudoku, Pong, Comet Drift), WebGL2 Optics, Live XP/Rank Progression & Quiet Night Mode.",
+      "themeColor": "#03060f",
+      "accentHex": "#e879f9",
+      "storagePrefix": "morndel_games",
+      "isFlagship": false,
+      "defaultTab": "games",
+      "defaultSub": "lounge",
+      "defaultSpace": "games",
+      "allowedTabs": [
+        "games"
+      ],
+      "allowedTodaySubs": [],
+      "showFocusTools": false,
+      "showQuickAdd": false,
+      "showDateCalendarJump": false,
+      "navItems": [
+        {
+          "id": "lounge",
+          "icon": "🌌",
+          "label": "AV Lounge",
+          "tab": "games",
+          "sub": "lounge"
+        },
+        {
+          "id": "2048",
+          "icon": "🔢",
+          "label": "2048",
+          "tab": "games",
+          "sub": "2048"
+        },
+        {
+          "id": "lights",
+          "icon": "💡",
+          "label": "Lights",
+          "tab": "games",
+          "sub": "lights"
+        },
+        {
+          "id": "memory",
+          "icon": "🎵",
+          "label": "Echo",
+          "tab": "games",
+          "sub": "memory"
+        },
+        {
+          "id": "sudoku",
+          "icon": "🧩",
+          "label": "Sudoku",
+          "tab": "games",
+          "sub": "sudoku"
+        },
+        {
+          "id": "pong",
+          "icon": "🏓",
+          "label": "Pong",
+          "tab": "games",
+          "sub": "pong"
+        },
+        {
+          "id": "comet",
+          "icon": "☄️",
+          "label": "Comet",
+          "tab": "games",
+          "sub": "comet"
+        }
+      ],
+      "removePermissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.SCHEDULE_EXACT_ALARM",
+        "com.android.alarm.permission.SET_ALARM",
+        "android.permission.RECEIVE_BOOT_COMPLETED",
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_NOTIFICATION_POLICY"
+      ]
+    },
+    {
+      "id": "money",
+      "flavor": "money",
+      "capFlavor": "Money",
+      "name": "MORNDEL Money",
+      "shortName": "Money",
+      "icon": "💷",
+      "packageId": "uk.morndel.money",
+      "category": "Finance",
+      "tagline": "Private Local-First Cashflow Ledger, 90-Day Cash-Trough Radar, Bank CSV/OFX/QIF Importer, Snowball/Avalanche Debt Shield, Pardner Savings, Live FX Rates, Savings Projections & Budget.",
+      "themeColor": "#03060f",
+      "accentHex": "#ffc53d",
+      "storagePrefix": "morndel_money",
+      "isFlagship": false,
+      "defaultTab": "money",
+      "defaultSub": "cashflow",
+      "defaultSpace": "money",
+      "allowedTabs": [
+        "money"
+      ],
+      "allowedTodaySubs": [],
+      "showFocusTools": false,
+      "showQuickAdd": false,
+      "showDateCalendarJump": false,
+      "navItems": [
+        {
+          "id": "cashflow",
+          "icon": "💷",
+          "label": "Daily Money",
+          "tab": "money",
+          "sub": "cashflow"
+        },
+        {
+          "id": "debt",
+          "icon": "🛡️",
+          "label": "Debt",
+          "tab": "money",
+          "sub": "debt"
+        },
+        {
+          "id": "pardner",
+          "icon": "🤝",
+          "label": "Pardner",
+          "tab": "money",
+          "sub": "pardner"
+        },
+        {
+          "id": "tickers",
+          "icon": "📊",
+          "label": "Rates",
+          "tab": "money",
+          "sub": "tickers"
+        },
+        {
+          "id": "invest",
+          "icon": "📈",
+          "label": "Savings",
+          "tab": "money",
+          "sub": "invest"
+        },
+        {
+          "id": "pie",
+          "icon": "🥧",
+          "label": "Budget",
+          "tab": "money",
+          "sub": "pie"
+        }
+      ],
+      "removePermissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.SCHEDULE_EXACT_ALARM",
+        "com.android.alarm.permission.SET_ALARM",
+        "android.permission.RECEIVE_BOOT_COMPLETED",
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_NOTIFICATION_POLICY"
+      ]
+    },
+    {
+      "id": "reset",
+      "flavor": "reset",
+      "capFlavor": "Reset",
+      "name": "MORNDEL Reset",
+      "shortName": "Reset",
+      "icon": "🌿",
+      "packageId": "uk.morndel.reset",
+      "category": "Health & Fitness",
+      "tagline": "8-Zone Interactive Somatic Body Map, Guided Breath Pacer, Emotional Pulse Check-In, Trusted Circle E2E Co-Breathing, Full-Screen Relax Room & Quiet Night Visuals.",
+      "themeColor": "#03060f",
+      "accentHex": "#1ff2a2",
+      "storagePrefix": "morndel_reset",
+      "isFlagship": false,
+      "defaultTab": "today",
+      "defaultSub": "body",
+      "defaultSpace": "reset",
+      "allowedTabs": [
+        "today"
+      ],
+      "allowedTodaySubs": [
+        "body",
+        "pulse",
+        "lounge"
+      ],
+      "showFocusTools": false,
+      "showQuickAdd": false,
+      "showDateCalendarJump": false,
+      "navItems": [
+        {
+          "id": "body",
+          "icon": "🧘",
+          "label": "Body",
+          "tab": "today",
+          "sub": "body"
+        },
+        {
+          "id": "pulse",
+          "icon": "🫂",
+          "label": "Check-In",
+          "tab": "today",
+          "sub": "pulse"
+        },
+        {
+          "id": "lounge",
+          "icon": "🌌",
+          "label": "Relax",
+          "tab": "today",
+          "sub": "lounge"
+        }
+      ],
+      "removePermissions": [
+        "android.permission.SCHEDULE_EXACT_ALARM",
+        "com.android.alarm.permission.SET_ALARM",
+        "android.permission.RECEIVE_BOOT_COMPLETED",
+        "android.permission.ACCESS_COARSE_LOCATION"
+      ]
+    },
+    {
+      "id": "one",
+      "flavor": "one",
+      "capFlavor": "One",
+      "name": "MORNDEL",
+      "shortName": "MORNDEL",
+      "icon": "⚡",
+      "packageId": "uk.morndel.app",
+      "category": "Productivity (Flagship)",
+      "tagline": "Complete MORNDEL v36.4.0 Flagship SuperApp — Audio, Plan, Studio, Games, Money & Reset unified inside one encrypted local-first vault.",
+      "themeColor": "#03060f",
+      "accentHex": "#00f5c8",
+      "storagePrefix": "morndel",
+      "isFlagship": true,
+      "defaultTab": "today",
+      "defaultSub": "desk",
+      "defaultSpace": "today",
+      "allowedTabs": [
+        "orbit",
+        "today",
+        "calendar",
+        "money",
+        "studio",
+        "games",
+        "audio"
+      ],
+      "allowedTodaySubs": [
+        "desk",
+        "pacts",
+        "body",
+        "pulse",
+        "lounge"
+      ],
+      "showFocusTools": true,
+      "showQuickAdd": true,
+      "showDateCalendarJump": true,
+      "navItems": [],
+      "removePermissions": []
+    }
+  ]
+}
