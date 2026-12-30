@@ -1,0 +1,28 @@
+name: MORNDEL v36.4.0 Tree-Shaken Suite CI
+on:
+  push: { branches: [main] }
+  workflow_dispatch:
+
+jobs:
+  verify-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Run 12-Gate Tree-Shaken Preflight
+        run: npm run verify
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - name: Build Android 16 Play AABs & Direct APKs
+        working-directory: android
+        run: gradle assembleDirectRelease bundlePlayRelease --no-daemon
+      - name: Generate SHA256SUMS
+        run: sha256sum index.html apps/*/index.html > SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: morndel-suite-v3640-treeshaken
+          path: |
+            SHA256SUMS.txt
+            android/app-*/build/outputs/apk/direct/release/*.apk
+            android/app-*/build/outputs/bundle/playRelease/*.aab
