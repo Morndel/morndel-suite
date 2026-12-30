@@ -1,17 +1,29 @@
-name: MORNDEL v36.4.0 Tree-Shaken Suite CI
+name: Build & Publish MORNDEL Suite Release
 on:
-  push: { branches: [main] }
+  push:
+    branches: [main]
+    tags: ['v*']
   workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release version tag (e.g. v36.4.0)'
+        required: true
+        default: 'v36.4.0'
+
+permissions:
+  contents: write
 
 jobs:
-  verify-and-build:
+  release:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Run 12-Gate Tree-Shaken Preflight
+      - name: Run 12-Gate Preflight
         run: npm run verify
       - uses: actions/setup-java@v4
         with:
@@ -25,17 +37,38 @@ jobs:
         run: |
           yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
           $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platforms;android-36" "build-tools;36.0.0"
-      - name: Build Android 16 Debug APKs, Direct APKs & Play AABs
+      - name: Build All 6 Installable APKs
         working-directory: android
-        run: gradle assembleDirectDebug assembleDirectRelease bundlePlayRelease -Pandroid.useAndroidX=true -Pandroid.nonTransitiveRClass=true --no-daemon
-      - name: Generate SHA256SUMS
-        run: sha256sum index.html apps/*/index.html > SHA256SUMS.txt
-      - uses: actions/upload-artifact@v4
+        run: gradle assembleDirectDebug -Pandroid.useAndroidX=true -Pandroid.nonTransitiveRClass=true --no-daemon
+      - name: Package Release Assets
+        run: |
+          mkdir -p dist-apks
+          cp android/app-pulse/build/outputs/apk/direct/debug/*.apk dist-apks/MORNDEL-Pulse.apk
+          cp android/app-ledger/build/outputs/apk/direct/debug/*.apk dist-apks/MORNDEL-Ledger.apk
+          cp android/app-canvas/build/outputs/apk/direct/debug/*.apk dist-apks/MORNDEL-Canvas.apk
+          cp android/app-wave/build/outputs/apk/direct/debug/*.apk dist-apks/MORNDEL-Wave.apk
+          cp android/app-reset/build/outputs/apk/direct/debug/*.apk dist-apks/MORNDEL-Reset.apk
+          cp android/app-arcade/build/outputs/apk/direct/debug/*.apk dist-apks/MORNDEL-Arcade.apk
+          sha256sum dist-apks/*.apk index.html apps/*/index.html > dist-apks/SHA256SUMS.txt
+      - name: Upload Build Artifacts
+        uses: actions/upload-artifact@v4
         with:
-          name: morndel-suite-v3640-treeshaken
-          if-no-files-found: warn
-          path: |
-            SHA256SUMS.txt
-            android/app-*/build/outputs/apk/direct/debug/*.apk
-            android/app-*/build/outputs/apk/direct/release/*.apk
-            android/app-*/build/outputs/bundle/playRelease/*.aab
+          name: MORNDEL-6-APKs
+          path: dist-apks/*
+      - name: Publish GitHub Release
+        if: github.ref_type == 'tag' || github.event_name == 'workflow_dispatch'
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: ${{ inputs.tag || github.ref_name }}
+          target_commitish: ${{ github.sha }}
+          name: MORNDEL 6-App Suite (${{ inputs.tag || github.ref_name }})
+          generate_release_notes: true
+          fail_on_unmatched_files: true
+          files: |
+            dist-apks/MORNDEL-Pulse.apk
+            dist-apks/MORNDEL-Ledger.apk
+            dist-apks/MORNDEL-Canvas.apk
+            dist-apks/MORNDEL-Wave.apk
+            dist-apks/MORNDEL-Reset.apk
+            dist-apks/MORNDEL-Arcade.apk
+            dist-apks/SHA256SUMS.txt
