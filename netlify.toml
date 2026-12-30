@@ -1,17 +1,24 @@
 [build]
-  publish = "."
+  publish = "PWA-Suite-Package"
+  command = "npm run verify:suite"
+
+[build.processing]
+  skip_processing = true
+
 [[headers]]
   for = "/*"
   [headers.values]
-    X-Frame-Options = "DENY"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
-    Permissions-Policy = "camera=(), payment=(), usb=()"
+    Permissions-Policy = "microphone=(self), geolocation=(self)"
+
 [[headers]]
   for = "/apps/*/sw.js"
   [headers.values]
-    Cache-Control = "no-cache"
+    Cache-Control = "no-cache, no-store, must-revalidate"
+
 [[headers]]
-  for = "/apps/*/index.html"
+  for = "/.well-known/assetlinks.json"
   [headers.values]
-    Cache-Control = "no-cache"
+    Content-Type = "application/json; charset=utf-8"
+    Cache-Control = "public, max-age=300"

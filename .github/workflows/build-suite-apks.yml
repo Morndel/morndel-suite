@@ -1,0 +1,150 @@
+name: Build & Publish MORNDEL Suite v36.5.0 (6 Dedicated Apps + Flagship Android 16 APKs & AABs)
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+    inputs:
+      publish_github_release:
+        description: 'Publish all 7 signed APKs, AABs & HTMLs to GitHub Releases'
+        type: boolean
+        default: true
+      release_tag:
+        description: 'GitHub Release tag'
+        type: string
+        default: 'v36.5.0-suite'
+
+permissions:
+  contents: read
+
+jobs:
+  preflight:
+    name: Zero-Drift 12-Gate Preflight
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Run 12-gate zero-drift verification
+        run: npm run verify:suite
+
+  build-flavors:
+    name: Build ${{ matrix.flavor }} (API 36)
+    needs: preflight
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - flavor: audio
+            cap: Audio
+            pkg: uk.morndel.audio
+          - flavor: plan
+            cap: Plan
+            pkg: uk.morndel.plan
+          - flavor: studio
+            cap: Studio
+            pkg: uk.morndel.studio
+          - flavor: games
+            cap: Games
+            pkg: uk.morndel.games
+          - flavor: money
+            cap: Money
+            pkg: uk.morndel.money
+          - flavor: reset
+            cap: Reset
+            pkg: uk.morndel.reset
+          - flavor: one
+            cap: One
+            pkg: uk.morndel.app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - name: Install Android 16 SDK (API 36)
+        run: |
+          yes | sdkmanager --licenses > /dev/null 2>&1 || true
+          sdkmanager "platforms;android-36" "build-tools;36.0.0"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+      - name: Decode optional production keystore
+        if: ${{ secrets.KEYSTORE_BASE64 != '' }}
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          echo "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/morndel-release.jks"
+          echo "KEYSTORE_FILE=$RUNNER_TEMP/morndel-release.jks" >> "$GITHUB_ENV"
+      - name: Build ${{ matrix.cap }} Release APK & Play AAB
+        working-directory: MORNDEL-Android-Studio-Project
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: gradle assemble${{ matrix.cap }}Release bundle${{ matrix.cap }}Release --no-daemon
+      - name: Stage, Verify Signature & Upload Artifact
+        run: |
+          mkdir -p dist-${{ matrix.flavor }}
+          cp PWA-Suite-Package/apps/${{ matrix.flavor }}/index.html dist-${{ matrix.flavor }}/MORNDEL-${{ matrix.cap }}-v36.5.0.html
+          cp MORNDEL-Android-Studio-Project/app/build/outputs/apk/${{ matrix.flavor }}/release/app-${{ matrix.flavor }}-release.apk dist-${{ matrix.flavor }}/MORNDEL-${{ matrix.cap }}-v36.5.0-universal-release.apk
+          cp MORNDEL-Android-Studio-Project/app/build/outputs/bundle/${{ matrix.flavor }}Release/app-${{ matrix.flavor }}-release.aab dist-${{ matrix.flavor }}/MORNDEL-${{ matrix.cap }}-v36.5.0-play-release.aab
+          if [ -f MORNDEL-Android-Studio-Project/app/build/outputs/mapping/${{ matrix.flavor }}Release/mapping.txt ]; then
+            cp MORNDEL-Android-Studio-Project/app/build/outputs/mapping/${{ matrix.flavor }}Release/mapping.txt dist-${{ matrix.flavor }}/MORNDEL-${{ matrix.cap }}-mapping.txt
+          fi
+          SDK_DIR="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          if [ -x "$SDK_DIR/build-tools/36.0.0/apksigner" ]; then
+            "$SDK_DIR/build-tools/36.0.0/apksigner" verify --verbose --print-certs dist-${{ matrix.flavor }}/MORNDEL-${{ matrix.cap }}-v36.5.0-universal-release.apk
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: morndel-suite-${{ matrix.flavor }}
+          path: dist-${{ matrix.flavor }}/*
+
+  publish-suite-release:
+    name: Publish Unified Suite Release & SHA256SUMS
+    needs: build-flavors
+    if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.publish_github_release == true)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: morndel-suite-*
+          merge-multiple: true
+          path: release-dist
+      - name: Generate unified SHA256SUMS.txt
+        run: |
+          (cd release-dist && sha256sum *.html *.apk *.aab > SHA256SUMS.txt)
+          cat release-dist/SHA256SUMS.txt
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || inputs.release_tag }}
+          name: MORNDEL Suite ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || inputs.release_tag }} (6 Dedicated Apps + Flagship Android 16 APKs & Play AABs)
+          body: |
+            ## MORNDEL Suite v36.5.0 — Full Engine Parity, Zero Drift
+            Compiled deterministically from canonical `MORNDEL v36.4.0` core (`SHA-256 2ee758f0fba6acedfbb92b89734e509360ca6b31e24f4d9c0d32cb3439ef122d`):
+            - **MORNDEL Audio** (`uk.morndel.audio`)
+            - **MORNDEL Plan** (`uk.morndel.plan`)
+            - **MORNDEL Studio** (`uk.morndel.studio`)
+            - **MORNDEL Games** (`uk.morndel.games` — Pong Pro swept-physics & Comet Drift patched)
+            - **MORNDEL Money** (`uk.morndel.money`)
+            - **MORNDEL Reset** (`uk.morndel.reset`)
+            - **MORNDEL One** (`uk.morndel.app` — Flagship Bundle)
+          files: |
+            release-dist/*.apk
+            release-dist/*.aab
+            release-dist/*.html
+            release-dist/SHA256SUMS.txt

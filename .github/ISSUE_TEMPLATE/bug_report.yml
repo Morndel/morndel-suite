@@ -1,0 +1,44 @@
+name: Bug Report
+description: Report a bug in any MORNDEL Suite Web App, PWA, or Android APK
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: app
+    attributes:
+      label: Affected App
+      options:
+        - MORNDEL Games
+        - MORNDEL Audio
+        - MORNDEL Plan
+        - MORNDEL Studio
+        - MORNDEL Money
+        - MORNDEL Reset
+        - MORNDEL One (Flagship)
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - Android APK
+        - Android Browser / PWA
+        - iOS Safari / PWA
+        - Desktop Browser
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      placeholder: 1. Open MORNDEL Games
+2. Tap Pong
+3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs Actual Behaviour
+    validations:
+      required: true

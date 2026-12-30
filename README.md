@@ -1,20 +1,35 @@
-# MORNDEL Suite v36.5.0 — 6 Full-Parity Apps + Flagship (Zero-Drift HTML, PWA & Android 16 API 36)
+# MORNDEL Suite v36.5.0
 
-Six purpose-built standalone apps (**Audio, Plan, Studio, Games, Money, Reset**) plus the unified **MORNDEL One** flagship, all compiled deterministically from the locked `core/MORNDEL-v36.4.0-Core.html` engine (`SHA-256 2ee758f0fba6acedfbb92b89734e509360ca6b31e24f4d9c0d32cb3439ef122d`) with **100% engine/codec/feature parity** and **app-specific Pro ergonomic upgrades**.
+**100% Local-First, Offline-Capable Web Apps (PWAs) & Universal Android 16 (API 36) APKs** — zero accounts, zero trackers, zero ads, strict hash-locked SHA-256 CSP, and AES-256-GCM vault portability across all 7 apps.
 
-## Suite Products
+Every standalone app (**Audio, Plan, Studio, Games, Money, Reset**) plus the unified **MORNDEL One** flagship compiles deterministically with **zero drift** from the modular `src/` pipeline and canonical `core/MORNDEL-v36.4.0-Core.html` (`SHA-256 2ee758f0fba6acedfbb92b89734e509360ca6b31e24f4d9c0d32cb3439ef122d`).
 
-| App | Package ID | Primary Rail Modules | Exclusive Pro Orientation Bar Upgrades |
+## Live Apps & Android 16 APKs
+
+Once published on GitHub Pages (`https://<YOUR_USERNAME>.github.io/<YOUR_REPO>/`), users can launch any app instantly in their browser, install it as an offline PWA, or download signed universal Android APKs (Android 8.0–16 / API 26–36) from **Releases**.
+
+| App | Android Package | Highlights | Web App Path |
 |---|---|---|---|
-| **MORNDEL Audio** | `uk.morndel.audio` | Radio · AV Detox · Search · Music · AI Studio · Sound EQ · Comms | 1-Tap Full-Screen Audio Deck (`⛶ Deck`), Studio Jam Pad (`🥁 Jam Pad`), Full-Screen AI DAW (`🎹 Full DAW`), `⚡ Suite` Switcher |
-| **MORNDEL Plan** | `uk.morndel.plan` | Focus (ON/OFF) · Plan · Calendar · Alarms · Habits | 1-Tap Full-Screen 9^9 Planner (`⛶ Planner`), Full-Screen Calendar (`📅 Full Cal`), Deep Focus (`Alt+P`), Timer, `⚡ Suite` |
-| **MORNDEL Studio** | `uk.morndel.studio` | Notes · Ideas · Draw | Live Note Counter, 1-Tap `+ Note`, 1-Tap Export All Notes & Ideas as Markdown (`📦 Export .md`), `⚡ Suite` |
-| **MORNDEL Games** | `uk.morndel.games` | AV Lounge · 2048 · Lights · Echo · Sudoku · Pong · Comet | Live XP & Rank Badge, 1-Tap Full-Screen Arcade (`⛶ Arcade`), Quiet Night Toggle (`🌙 Night`), `⚡ Suite` |
-| **MORNDEL Money** | `uk.morndel.money` | Daily Money · Debt · Pardner · Rates · Savings · Budget | Live Health & 90-Day Trough Pill, 1-Tap Bank CSV/OFX Import (`📥 CSV/OFX`), 1-Tap Privacy Blur (`👁 Blur`), `⚡ Suite` |
-| **MORNDEL Reset** | `uk.morndel.reset` | Body · Check-In · Relax | 1-Tap 60s Somatic Breath Regulator (`🫁 Breathe`), Full-Screen Relax Room (`🌌 Relax Room`), Quiet Night (`🌙 Night`), `⚡ Suite` |
-| **MORNDEL One** | `uk.morndel.app` | Complete v36.4.0 SuperApp verbatim | Unified Flagship All-in-One Bundle |
+| **🎧 MORNDEL Audio** | `uk.morndel.audio` | Global FM/DAB Radio, Live Track Grabber, Offline AI Song Maker + WAV Bounce, Sample Slicer, Studio Jam Pad, 10-Band AudioWorklet EQ, AV Detox & Comms | `apps/audio/` |
+| **🧠 MORNDEL Plan** | `uk.morndel.plan` | Focus Mode ON/OFF Cockpit, 9^9 Recursive Working Memory Planner, Forward-Floor Calendar, 28-Tone Stoppable Alarms + `.ics`, Habits & Timer | `apps/plan/` |
+| **🎨 MORNDEL Studio** | `uk.morndel.studio` | Encrypted Local Notepad, Drag-Drop Spatial Media Mind-Maps (Images, PDFs, Audio, Video), Clean-Canvas Sketchpad & Markdown Export | `apps/studio/` |
+| **🎮 MORNDEL Games** | `uk.morndel.games` | 22-Activity AV Detox Lounge + 6 Offline Games (2048, Lights, Echo, Sudoku, Swept-Physics Pong Pro, Comet Drift), WebGL2 Optics & Quiet Night Mode | `apps/games/` |
+| **💷 MORNDEL Money** | `uk.morndel.money` | Cashflow Ledger, 90-Day Cash-Trough Radar, Bank CSV/OFX/QIF Import, Debt Shield, Pardner Savings, FX Rates & Privacy Blur | `apps/money/` |
+| **🌿 MORNDEL Reset** | `uk.morndel.reset` | 8-Zone Somatic Body Map, Guided Breath Pacer, Emotional Check-In, Trusted Circle E2E Co-Breathing & Relax Room | `apps/reset/` |
+| **⚡ MORNDEL One** | `uk.morndel.app` | Complete All-in-One Flagship SuperApp with Unified Encrypted Vault | `apps/one/` |
 
-## Build & Verify Commands (Node 20+, Zero Dependencies)
+## Launch Your Public App on GitHub (3 Steps)
+
+1. **Create a Public Repository** on GitHub and push the root contents of this package to **`main`**.
+2. **Enable GitHub Pages & Release Permissions:**
+   - **Settings → Pages → Build and deployment → Source:** select **GitHub Actions** (publishes the public Suite Portal + all 7 installable PWAs automatically on every push to `main`).
+   - **Settings → Actions → General → Workflow permissions:** select **Read and write permissions** → **Save**.
+   - *(Optional for Play Store / production signing)* Add `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`, and `ASSETLINKS_SHA256` under **Settings → Secrets and variables → Actions**.
+3. **Publish Public Android APKs:**
+   - Go to **Actions → Build & Publish MORNDEL Suite v36.5.0 → Run workflow** (keep `publish_github_release: true` and set tag `v36.5.0-suite`), or push a tag (`git tag v36.5.0-suite && git push origin v36.5.0-suite`).
+   - All 7 universal APKs, 7 Google Play `.aab` bundles, 7 standalone HTMLs, and `SHA256SUMS.txt` publish automatically to **Releases**, and the live GitHub Pages `/download/` page wires itself to your repository's `releases/latest/download/` links automatically.
+
+## Local Build & 12-Gate Verification (Node 20+, Zero Dependencies)
 
 ```bash
 npm run build:core    # Rebuilds core/MORNDEL-v36.4.0-Core.html from modular src/
@@ -22,3 +37,7 @@ npm run build:suite   # Compiles all 7 PWAs + all 7 Android flavor assets/index.
 npm run verify:suite  # Runs 12-gate zero-drift, CSP, V8 syntax, CSS, actions & Play-safety checks
 npm run release:suite # Full end-to-end compile + 12-gate verification
 ```
+
+## Privacy & License
+- **Privacy:** 100% on-device storage with zero telemetry. See `PWA-Suite-Package/privacy/index.html` and `SECURITY.md`.
+- **License:** MIT (`LICENSE`).

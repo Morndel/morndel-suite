@@ -1,0 +1,19 @@
+# Private Android signing keys (NEVER commit)
+*.jks
+*.keystore
+*.b64
+key.properties
+google-play-service-account.json
+
+# Android / Gradle build outputs
+MORNDEL-Android-Studio-Project/.gradle/
+MORNDEL-Android-Studio-Project/build/
+MORNDEL-Android-Studio-Project/app/build/
+MORNDEL-Android-Studio-Project/local.properties
+MORNDEL-Android-Studio-Project/.idea/
+*.apk
+*.aab
+
+# OS / Editor files
+.DS_Store
+Thumbs.db

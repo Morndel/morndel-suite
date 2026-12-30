@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:;">
+<meta name="description" content="MORNDEL Suite v36.5.0 — 6 full-parity standalone apps (Audio, Plan, Studio, Games, Money, Reset) plus MORNDEL One flagship, built zero-drift from MORNDEL v36.4.0.">
+<title>MORNDEL Suite v36.5.0 — 6 Full-Parity Apps</title>
+<style>
+:root{--bg:#03060f;--elev:#0d162a;--border:rgba(148,173,214,.18);--text:#f8fbff;--soft:#cbd5e1;--muted:#94a3b8;--accent:#00f5c8;--accent2:#38b6ff}
+@media (prefers-color-scheme:light){:root{--bg:#f4f7fb;--elev:#ffffff;--border:rgba(15,23,42,.12);--text:#070c18;--soft:#334155;--muted:#64748b;--accent:#008578;--accent2:#2563eb}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.55}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 18px 64px;display:flex;flex-direction:column;gap:22px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-weight:900;font-size:20px;letter-spacing:.04em;color:var(--text);text-decoration:none}
+.nav{display:flex;gap:8px;flex-wrap:wrap}
+.hero{background:var(--elev);border:1px solid var(--border);border-radius:20px;padding:24px}
+.hero h1{margin:0 0 8px;font-size:clamp(24px,4vw,34px);letter-spacing:-.025em}
+.hero p{margin:0;color:var(--soft);max-width:72ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}
+.card{background:var(--elev);border:1px solid var(--border);border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.card.flagship{box-shadow:0 0 0 1px var(--accent)}
+.card h2{margin:0;font-size:18px;letter-spacing:-.015em}
+.card p{margin:0;color:var(--soft);font-size:13.8px;flex:1}
+.meta-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.badge{font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;background:rgba(0,245,200,.14);color:var(--accent)}
+.mono-id{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;color:var(--muted)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:8px 14px;min-height:38px;border-radius:11px;border:1px solid var(--border);background:transparent;color:var(--text);font-weight:800;font-size:13px;text-decoration:none}
+.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#031816;border-color:transparent}
+.foot{font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--border);padding-top:14px}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <a class="brand" href="./index.html">MORNDEL SUITE v36.5.0</a>
+    <nav class="nav">
+      <a class="btn" href="./download/index.html">All Android 16 APKs</a>
+      <a class="btn" href="./privacy/index.html">Privacy Policy</a>
+    </nav>
+  </header>
+  <section class="hero">
+    <h1>6 Purpose-Built Apps + Flagship Bundle — Full Engine Parity, Zero Drift</h1>
+    <p>Every app carries the complete under-the-hood engine (AudioWorklet DSP, WebGL2 optics, HLS/FM/DAB codecs, Offline AI Song Maker, AES-256-GCM Passkey/Recovery Vault, CRDT WAL Sync, 45-Locale i18n, Strict SHA-256 CSP) plus app-specific Pro quick-action controls and live cross-suite preference mesh.</p>
+  </section>
+  <section class="grid">
+    <article class="card" style="border-top:4px solid #00f5c8">
+      <div class="meta-row">
+        <span class="badge">🎧 Music & Audio</span>
+        <span class="mono-id">uk.morndel.audio</span>
+      </div>
+      <h2>MORNDEL Audio</h2>
+      <p>Global FM/DAB Radio, Live Track Grabber, Offline AI Song Maker + WAV Bounce, Reference Sample Slicer, Studio Jam Pad, 10-Band AudioWorklet DSP EQ, AV Detox Console & Comms.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="./apps/audio/index.html">Launch Web App</a>
+        <a class="btn" href="./download/index.html#apk-audio">Android 16 APK</a>
+      </div>
+    </article>
+    <article class="card" style="border-top:4px solid #38b6ff">
+      <div class="meta-row">
+        <span class="badge">🧠 Productivity</span>
+        <span class="mono-id">uk.morndel.plan</span>
+      </div>
+      <h2>MORNDEL Plan</h2>
+      <p>Focus Mode ON/OFF Cockpit, 9^9 Recursive Working Memory Planner, Present-Day Forward-Floor Calendar, 28-Tone Stoppable Device-Clock Alarms + .ics Export, Habits & Deep Focus Timer.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="./apps/plan/index.html">Launch Web App</a>
+        <a class="btn" href="./download/index.html#apk-plan">Android 16 APK</a>
+      </div>
+    </article>
+    <article class="card" style="border-top:4px solid #9d7bff">
+      <div class="meta-row">
+        <span class="badge">🎨 Art & Design</span>
+        <span class="mono-id">uk.morndel.studio</span>
+      </div>
+      <h2>MORNDEL Studio</h2>
+      <p>Encrypted Local Notepad with On-Device AI Summary, Drag-Drop Spatial Media Mind-Maps (Images, PDFs, Audio, Video), Clean-Canvas Sketchpad & 1-Tap Markdown/JSON Studio Export.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="./apps/studio/index.html">Launch Web App</a>
+        <a class="btn" href="./download/index.html#apk-studio">Android 16 APK</a>
+      </div>
+    </article>
+    <article class="card" style="border-top:4px solid #e879f9">
+      <div class="meta-row">
+        <span class="badge">🎮 Games / Casual</span>
+        <span class="mono-id">uk.morndel.games</span>
+      </div>
+      <h2>MORNDEL Games</h2>
+      <p>22-Activity Whole-Brain AV Detox Arcade + 6 Tactile Offline Games (2048, Lights, Echo, Sudoku, Pong, Comet Drift), WebGL2 Optics, Live XP/Rank Progression & Quiet Night Mode.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="./apps/games/index.html">Launch Web App</a>
+        <a class="btn" href="./download/index.html#apk-games">Android 16 APK</a>
+      </div>
+    </article>
+    <article class="card" style="border-top:4px solid #ffc53d">
+      <div class="meta-row">
+        <span class="badge">💷 Finance</span>
+        <span class="mono-id">uk.morndel.money</span>
+      </div>
+      <h2>MORNDEL Money</h2>
+      <p>Private Local-First Cashflow Ledger, 90-Day Cash-Trough Radar, Bank CSV/OFX/QIF Importer, Snowball/Avalanche Debt Shield, Pardner Savings, Live FX Rates, Savings Projections & Budget.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="./apps/money/index.html">Launch Web App</a>
+        <a class="btn" href="./download/index.html#apk-money">Android 16 APK</a>
+      </div>
+    </article>
+    <article class="card" style="border-top:4px solid #1ff2a2">
+      <div class="meta-row">
+        <span class="badge">🌿 Health & Fitness</span>
+        <span class="mono-id">uk.morndel.reset</span>
+      </div>
+      <h2>MORNDEL Reset</h2>
+      <p>8-Zone Interactive Somatic Body Map, Guided Breath Pacer, Emotional Pulse Check-In, Trusted Circle E2E Co-Breathing, Full-Screen Relax Room & Quiet Night Visuals.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="./apps/reset/index.html">Launch Web App</a>
+        <a class="btn" href="./download/index.html#apk-reset">Android 16 APK</a>
+      </div>
+    </article>
+    <article class="card flagship" style="border-top:4px solid #00f5c8">
+      <div class="meta-row">
+        <span class="badge">⚡ Productivity (Flagship)</span>
+        <span class="mono-id">uk.morndel.app</span>
+      </div>
+      <h2>MORNDEL — Flagship All-in-One</h2>
+      <p>Complete MORNDEL v36.4.0 Flagship SuperApp — Audio, Plan, Studio, Games, Money & Reset unified inside one encrypted local-first vault.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="./apps/one/index.html">Launch Web App</a>
+        <a class="btn" href="./download/index.html#apk-one">Android 16 APK</a>
+      </div>
+    </article>
+  </section>
+  <footer class="foot">
+    <span>MORNDEL Suite v36.5.0 · Canonical Core SHA-256: <code>2ee758f0fba6aced…</code></span>
+    <a class="btn" href="./download/index.html">Download Android 16 APKs</a>
+  </footer>
+</main>
+</body>
+</html>

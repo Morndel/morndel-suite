@@ -1,0 +1,55 @@
+name: Deploy MORNDEL Suite v36.5.0 Portal & 7 PWAs to GitHub Pages
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Verify 12 zero-drift gates
+        run: npm run verify:suite
+      - name: Stage Suite Portal with live repository APK links
+        env:
+          REPO_SLUG: ${{ github.repository }}
+          ASSETLINKS_SHA256: ${{ secrets.ASSETLINKS_SHA256 }}
+        run: |
+          rm -rf _pages_dist
+          cp -r PWA-Suite-Package _pages_dist
+          node -e '
+            const fs = require("node:fs");
+            const repo = process.env.REPO_SLUG || "";
+            if (repo) {
+              const p = "_pages_dist/download/index.html";
+              fs.writeFileSync(p, fs.readFileSync(p, "utf8").replaceAll("YOUR_GITHUB_USER/YOUR_REPO", repo));
+            }
+            const fp = (process.env.ASSETLINKS_SHA256 || "").trim();
+            if (fp) {
+              const a = "_pages_dist/.well-known/assetlinks.json";
+              fs.writeFileSync(a, fs.readFileSync(a, "utf8").replaceAll("REPLACE_WITH_YOUR_SHA256_FINGERPRINT_FROM_KEYTOOL_OR_PLAY_APP_SIGNING", fp));
+            }
+          '
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: ./_pages_dist
+      - id: deployment
+        uses: actions/deploy-pages@v4

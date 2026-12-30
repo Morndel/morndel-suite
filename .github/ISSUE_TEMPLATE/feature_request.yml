@@ -1,0 +1,26 @@
+name: Feature Request
+description: Suggest an ergonomic upgrade or new capability for MORNDEL Suite
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: app
+    attributes:
+      label: Target App
+      options:
+        - All Suite Apps
+        - MORNDEL Audio
+        - MORNDEL Plan
+        - MORNDEL Studio
+        - MORNDEL Games
+        - MORNDEL Money
+        - MORNDEL Reset
+        - MORNDEL One (Flagship)
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would you like to see?
+      placeholder: Describe the problem it solves and how it should work offline/on-device.
+    validations:
+      required: true

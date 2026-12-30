@@ -1,11 +1,18 @@
 {
-  "name": "morndel-suite-v3640-treeshaken",
-  "version": "36.4.0",
+  "name": "morndel-6app-suite",
+  "version": "36.5.0",
   "private": true,
+  "type": "module",
+  "description": "MORNDEL Suite v36.5.0 \u2014 6 Full-Parity Standalone Apps (Audio, Plan, Studio, Games, Money, Reset) + Flagship MORNDEL One compiled zero-drift from MORNDEL v36.4.0",
+  "scripts": {
+    "build:core": "node scripts/build-morndel.mjs",
+    "check:core": "node scripts/build-morndel.mjs --check",
+    "build:suite": "node scripts/build-suite.mjs",
+    "check:suite": "node scripts/build-suite.mjs --check",
+    "verify:suite": "node scripts/verify-suite.mjs",
+    "release:suite": "npm run build:core && npm run build:suite && npm run verify:suite"
+  },
   "engines": {
     "node": ">=20.0.0"
-  },
-  "scripts": {
-    "verify": "node scripts/verify-suite.mjs"
   }
 }
