@@ -1,0 +1,13 @@
+{
+  "name": "MORNDEL Reset",
+  "short_name": "Reset",
+  "description": "8-Hotspot Somatic Body Map, Wordless Check-In & Resonance Sanctuary, Encrypted Co-Regulation Rooms & <3Hz Safe-Glow Relax Room",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#03060f",
+  "theme_color": "#03060f",
+  "categories": [
+    "health"
+  ]
+}

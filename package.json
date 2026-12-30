@@ -1,0 +1,11 @@
+{
+  "name": "morndel-suite-v3640-treeshaken",
+  "version": "36.4.0",
+  "private": true,
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "verify": "node scripts/verify-suite.mjs"
+  }
+}

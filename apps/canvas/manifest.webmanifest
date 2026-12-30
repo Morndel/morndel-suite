@@ -1,0 +1,13 @@
+{
+  "name": "MORNDEL Canvas",
+  "short_name": "Canvas",
+  "description": "Private Notes Studio, Rich-Media Drag-Drop Spatial Ideas Map & Clean-Canvas Freehand Draw Pad",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#03060f",
+  "theme_color": "#03060f",
+  "categories": [
+    "productivity"
+  ]
+}

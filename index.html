@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; script-src 'self' 'sha256-DDXEN2UrHyfckTya9iRsF7UOFR8wHYsEoHuvQzPWIPY='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:;">
+<title>MORNDEL Tree-Shaken 6-App Suite (v36.4.0 Parity)</title>
+<style>:root{--bg:#03060f;--elev:#0d162a;--soft:rgba(255,255,255,.06);--border:rgba(148,173,214,.18);--border-strong:rgba(0,245,200,.34);--text:#f8fbff;--text-soft:#cbd5e1;--text-muted:#94a3b8;--accent:#00f5c8;--accent-2:#38b6ff;--accent-soft:rgba(0,245,200,.14);--green:#1ff2a2;--green-soft:rgba(31,242,162,.15);--font:"Inter",-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*,*::before,*::after{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse 80% 42% at 15% -6%,rgba(0,245,200,.13),transparent 62%),var(--bg);color:var(--text);font-family:var(--font);line-height:1.5;min-height:100dvh}.wrap{max-width:1200px;margin:0 auto;padding:24px 18px 64px;display:flex;flex-direction:column;gap:18px}.hero{background:linear-gradient(135deg,var(--elev) 58%,var(--accent-soft));border:1.5px solid var(--border-strong);border-top:4px solid var(--accent);border-radius:20px;padding:22px 24px;display:flex;flex-direction:column;gap:12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}@media (max-width:820px){.grid{grid-template-columns:1fr}}.card{background:var(--elev);border:1px solid var(--border);border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;gap:11px}.between{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.orb{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#031816;display:grid;place-items:center;font-size:19px;font-weight:900;flex-shrink:0}h1{margin:0;font-size:clamp(24px,4vw,34px);letter-spacing:-.025em}h2{margin:0;font-size:17px;letter-spacing:-.015em}.desc{margin:0;color:var(--text-soft);font-size:13.6px}.muted{color:var(--text-muted);font-size:12px}.mono{font-family:var(--mono)}.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:850;background:var(--accent-soft);color:var(--accent)}.badge.green{background:var(--green-soft);color:var(--green)}.badge.muted-b{background:var(--soft);color:var(--text-soft)}.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:7px 14px;border-radius:11px;border:1px solid var(--border-strong);background:var(--soft);color:var(--text);font-size:13px;font-weight:800;text-decoration:none;cursor:pointer}.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#031816;border-color:transparent}.foot-row{margin-top:auto;padding-top:10px;border-top:1px solid var(--border)}</style>
+</head>
+<body>
+<main class="wrap">
+  <section class="hero">
+    <div class="between">
+      <div class="row"><span class="badge green">Deep Tree-Shaken · 54%–74% Lighter</span><span class="badge">All 6 Apps &lt; 1.50 MiB</span><span class="badge muted-b" id="suiteTelemetry">0 / 6 suite apps active</span></div>
+      <span class="mono muted">Single-Origin PWA · Android 16 (API 36) Ready</span>
+    </div>
+    <h1>MORNDEL Specialised 6-App Suite</h1>
+    <p class="desc" style="max-width:860px;">Physically tree-shaken from canonical <code>MORNDEL.html</code> (v36.4.0, 3.34 MB) with full boot integrity, dead-selector CSS purging, overlay stripping, and 45-locale i18n pruning. Every app stays strictly under 1.50 MiB with 100% domain parity, strict SHA-256 CSP, isolated storage, and automatic legacy <code>morndel_v8</code> migration.</p>
+    <div class="row">
+      <button type="button" class="btn btn-primary" data-action="exportAll">📦 Export Unified All-Suite Backup</button>
+      <label class="btn">🔄 Import Suite / Legacy v36.4.0 Backup<input type="file" accept=".json" style="display:none;" data-on-change="importBackup"></label>
+      <span class="muted" id="portalStatus"></span>
+    </div>
+  </section>
+  <section class="grid">
+    <article class="card">
+      <div class="between">
+        <div class="row"><span class="orb">⏱️</span><div><h2>MORNDEL Pulse</h2><div class="mono muted">uk.morndel.pulse · 1.37 MiB (-57%)</div></div></div>
+        <span class="badge">Productivity</span>
+      </div>
+      <p class="desc">Working Memory 9⁹, Schedule, Calendar (Forward Floor), Play-Safe Stoppable Exact Alarms, Habit Pacts & Deep Focus (Alt+P)</p>
+      <div class="row"><span class="badge green">SCHEDULE_EXACT_ALARM · MEDIA_PLAYBACK</span><span class="badge muted-b">Freemium + £5.99 Pro</span></div>
+      <div class="between foot-row">
+        <span class="mono muted" id="stat-pulse">Ready</span>
+        <div class="row">
+          <a class="btn" href="./apps/pulse/privacy/index.html">Privacy</a>
+          <a class="btn btn-primary" href="./apps/pulse/index.html">Launch Pulse →</a>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="between">
+        <div class="row"><span class="orb">💷</span><div><h2>MORNDEL Ledger</h2><div class="mono muted">uk.morndel.ledger · 0.96 MiB (-70%)</div></div></div>
+        <span class="badge">Finance</span>
+      </div>
+      <p class="desc">Private Cash Flow, 90-Day Cash-Trough Radar, Debt Planner, Pardner Circle, Bank CSV/OFX/QIF Importer, Live FX & Portfolio Pie</p>
+      <div class="row"><span class="badge green">Zero Mic · Zero Location · Opt-In FX</span><span class="badge muted-b">Free + £7.99 Pro</span></div>
+      <div class="between foot-row">
+        <span class="mono muted" id="stat-ledger">Ready</span>
+        <div class="row">
+          <a class="btn" href="./apps/ledger/privacy/index.html">Privacy</a>
+          <a class="btn btn-primary" href="./apps/ledger/index.html">Launch Ledger →</a>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="between">
+        <div class="row"><span class="orb">🎨</span><div><h2>MORNDEL Canvas</h2><div class="mono muted">uk.morndel.canvas · 0.82 MiB (-74%)</div></div></div>
+        <span class="badge">Productivity / Tools</span>
+      </div>
+      <p class="desc">Markdown Notes Studio, Rich-Media Drag-Drop Spatial Ideas Map (Images/PDF/Audio/Video) & Clean-Canvas Freehand Draw Pad</p>
+      <div class="row"><span class="badge green">100% Air-Gapped · Opt-In Mic Only</span><span class="badge muted-b">Freemium + £6.99 Pro</span></div>
+      <div class="between foot-row">
+        <span class="mono muted" id="stat-canvas">Ready</span>
+        <div class="row">
+          <a class="btn" href="./apps/canvas/privacy/index.html">Privacy</a>
+          <a class="btn btn-primary" href="./apps/canvas/index.html">Launch Canvas →</a>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="between">
+        <div class="row"><span class="orb">🎧</span><div><h2>MORNDEL Wave</h2><div class="mono muted">uk.morndel.wave · 1.45 MiB (-54%)</div></div></div>
+        <span class="badge">Music & Audio</span>
+      </div>
+      <p class="desc">4-Row Zero-Overlap AV Console, FM/DAB+ Live Radio, Tune ID & Grab Now, Personal Music, 10-Band EQ, 8-Track AI Song Studio, WAV Bounce, Sample Slicer, Studio Jam Pad & PTT Comms</p>
+      <div class="row"><span class="badge green">MEDIA_PLAYBACK · RECORD_AUDIO · Opt-In Local</span><span class="badge muted-b">Freemium + £7.99 Pro</span></div>
+      <div class="between foot-row">
+        <span class="mono muted" id="stat-wave">Ready</span>
+        <div class="row">
+          <a class="btn" href="./apps/wave/privacy/index.html">Privacy</a>
+          <a class="btn btn-primary" href="./apps/wave/index.html">Launch Wave →</a>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="between">
+        <div class="row"><span class="orb">🌿</span><div><h2>MORNDEL Reset</h2><div class="mono muted">uk.morndel.reset · 1.15 MiB (-64%)</div></div></div>
+        <span class="badge">Health & Wellness</span>
+      </div>
+      <p class="desc">8-Hotspot Somatic Body Map, Wordless Check-In & Resonance Sanctuary Lotus Bloom, Encrypted Co-Regulation Rooms, Crisis Lines & Relax Room</p>
+      <div class="row"><span class="badge green">Zero Mic · Zero Location · <3Hz Safe</span><span class="badge muted-b">Freemium + £5.99 Pro</span></div>
+      <div class="between foot-row">
+        <span class="mono muted" id="stat-reset">Ready</span>
+        <div class="row">
+          <a class="btn" href="./apps/reset/privacy/index.html">Privacy</a>
+          <a class="btn btn-primary" href="./apps/reset/index.html">Launch Reset →</a>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="between">
+        <div class="row"><span class="orb">🎮</span><div><h2>MORNDEL Arcade</h2><div class="mono muted">uk.morndel.arcade · 1.08 MiB (-66%)</div></div></div>
+        <span class="badge">Games / Casual</span>
+      </div>
+      <p class="desc">22 Whole-Brain AV Flow Activities, Comet Drift Hyper-Arcade, 2048, Lights Out, Echo Memory, Mini Sudoku, AI Pong, XP Ranks & Quiet Night Mode</p>
+      <div class="row"><span class="badge green">100% Air-Gapped · Zero Ads/Trackers</span><span class="badge muted-b">Freemium + £4.99 Pro</span></div>
+      <div class="between foot-row">
+        <span class="mono muted" id="stat-arcade">Ready</span>
+        <div class="row">
+          <a class="btn" href="./apps/arcade/privacy/index.html">Privacy</a>
+          <a class="btn btn-primary" href="./apps/arcade/index.html">Launch Arcade →</a>
+        </div>
+      </div>
+    </article>
+  </section>
+</main>
+<script>'use strict';
+(() => {
+  const APPS = ['pulse', 'ledger', 'canvas', 'wave', 'reset', 'arcade'];
+  function refreshTelemetry() {
+    let active = 0;
+    for (const id of APPS) {
+      const raw = localStorage.getItem('morndel_' + id + '_v8');
+      const el = document.getElementById('stat-' + id);
+      if (raw) { active++; if (el) el.textContent = (raw.length / 1024).toFixed(1) + ' KB on-device'; }
+      else if (el) el.textContent = 'Ready · Fresh install';
+    }
+    const leg = localStorage.getItem('morndel_v8');
+    const badge = document.getElementById('suiteTelemetry');
+    if (badge) badge.textContent = active + ' / 6 suite apps active' + (leg ? ' · Legacy v36.4.0 vault detected' : '');
+  }
+  function exportAllSuite() {
+    const out = { schema: 'MORNDEL-SUITE-BACKUP-V3640', version: '36.4.0', exportedAt: new Date().toISOString(), apps: {} };
+    for (const id of APPS) {
+      const raw = localStorage.getItem('morndel_' + id + '_v8');
+      if (raw) { try { out.apps[id] = JSON.parse(raw); } catch (_) { out.apps[id] = raw; } }
+    }
+    const blob = new Blob([JSON.stringify(out, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = url; a.download = 'MORNDEL-6App-Suite-Backup-v36.4.0.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+    const st = document.getElementById('portalStatus');
+    if (st) st.textContent = 'Exported unified All-Suite backup across active apps.';
+  }
+  async function importBackup(file) {
+    const st = document.getElementById('portalStatus');
+    try {
+      const parsed = JSON.parse(await file.text());
+      let restored = [];
+      if (parsed && parsed.schema === 'MORNDEL-SUITE-BACKUP-V3640' && parsed.apps) {
+        for (const id of APPS) {
+          if (parsed.apps[id]) {
+            const val = typeof parsed.apps[id] === 'string' ? parsed.apps[id] : JSON.stringify(parsed.apps[id]);
+            localStorage.setItem('morndel_' + id + '_v8', val);
+            restored.push(id);
+          }
+        }
+      } else if (parsed && typeof parsed === 'object') {
+        const serialized = JSON.stringify(parsed);
+        localStorage.setItem('morndel_v8', serialized);
+        for (const id of APPS) {
+          if (!localStorage.getItem('morndel_' + id + '_v8')) {
+            localStorage.setItem('morndel_' + id + '_v8', serialized);
+            restored.push(id);
+          }
+        }
+      }
+      refreshTelemetry();
+      if (st) st.textContent = restored.length ? 'Restored into: ' + restored.join(', ') : 'Loaded into legacy upgrade slot (morndel_v8).';
+    } catch (err) { if (st) st.textContent = 'Import error: ' + err.message; }
+  }
+  document.addEventListener('click', (e) => {
+    const el = e.target.closest('[data-action]');
+    if (el && el.dataset.action === 'exportAll') exportAllSuite();
+  });
+  document.addEventListener('change', (e) => {
+    const el = e.target.closest('[data-on-change]');
+    if (el && el.dataset.onChange === 'importBackup' && el.files && el.files[0]) importBackup(el.files[0]);
+  });
+  refreshTelemetry();
+})();
+</script>
+</body>
+</html>
