@@ -1,0 +1,225 @@
+name: Publish MORNDEL AABs to Google Play Production
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_apps:
+        description: 'Target app flavor to publish to Google Play'
+        type: choice
+        default: 'one'
+        options:
+          - one
+          - all
+          - audio
+          - plan
+          - studio
+          - games
+          - money
+          - reset
+      track:
+        description: 'Google Play release track'
+        type: choice
+        default: 'production'
+        options:
+          - production
+          - internal
+          - alpha
+          - beta
+      release_status:
+        description: 'Google Play release status (use draft for first-time unpublished apps, inProgress for staged rollout)'
+        type: choice
+        default: 'completed'
+        options:
+          - completed
+          - inProgress
+          - draft
+          - halted
+      user_fraction:
+        description: 'Staged rollout fraction (0.05 to 0.99 — ONLY used when release_status is inProgress; leave blank otherwise)'
+        type: string
+        default: ''
+      version_code_override:
+        description: 'Optional higher Android versionCode for Play update (leave blank to use build.gradle.kts versionCode 69)'
+        type: string
+        default: ''
+      changes_not_sent_for_review:
+        description: 'Hold changes in Play Console instead of sending immediately for review'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: "google-play-aab-${{ inputs.target_apps }}-${{ inputs.track }}"
+  cancel-in-progress: false
+
+jobs:
+  preflight:
+    name: Zero-Drift 12-Gate Preflight & Matrix Resolution
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.resolve.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Run 12-gate zero-drift verification
+        run: npm run verify:suite
+      - name: Resolve target flavor matrix
+        id: resolve
+        env:
+          TARGET_APPS: ${{ inputs.target_apps }}
+        run: |
+          node -e '
+            const all = [
+              { flavor: "one",    cap: "One",    pkg: "uk.morndel.app",    name: "MORNDEL" },
+              { flavor: "audio",  cap: "Audio",  pkg: "uk.morndel.audio",  name: "MORNDEL Audio" },
+              { flavor: "plan",   cap: "Plan",   pkg: "uk.morndel.plan",   name: "MORNDEL Plan" },
+              { flavor: "studio", cap: "Studio", pkg: "uk.morndel.studio", name: "MORNDEL Studio" },
+              { flavor: "games",  cap: "Games",  pkg: "uk.morndel.games",  name: "MORNDEL Games" },
+              { flavor: "money",  cap: "Money",  pkg: "uk.morndel.money",  name: "MORNDEL Money" },
+              { flavor: "reset",  cap: "Reset",  pkg: "uk.morndel.reset",  name: "MORNDEL Reset" }
+            ];
+            const t = process.env.TARGET_APPS || "one";
+            const include = t === "all" ? all : all.filter(x => x.flavor === t);
+            if (!include.length) throw new Error("Unknown target_apps: " + t);
+            const fs = require("node:fs");
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, "matrix=" + JSON.stringify({ include }) + "\n");
+          '
+
+  publish-play-aab:
+    name: Build & Publish ${{ matrix.name }} (${{ matrix.pkg }}) → Google Play ${{ inputs.track }}
+    needs: preflight
+    runs-on: ubuntu-latest
+    environment: google-play-production
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.preflight.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate Production Signing & Play API Secrets
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          PLAY_SA_JSON: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON }}
+          RELEASE_STATUS: ${{ inputs.release_status }}
+          USER_FRACTION: ${{ inputs.user_fraction }}
+          VERSION_CODE_OVERRIDE: ${{ inputs.version_code_override }}
+        run: |
+          missing=0
+          for var in KEYSTORE_BASE64 KEYSTORE_PASSWORD KEY_ALIAS KEY_PASSWORD PLAY_SA_JSON; do
+            if [ -z "${!var}" ]; then
+              echo "::error::Missing required secret: $var (configure in Repository or 'google-play-production' Environment Secrets)"
+              missing=1
+            fi
+          done
+          if [ "$missing" -ne 0 ]; then
+            exit 1
+          fi
+          if [ "$RELEASE_STATUS" = "inProgress" ] && [ -z "$USER_FRACTION" ]; then
+            echo "::error::user_fraction (e.g. 0.2) is required when release_status is inProgress"
+            exit 1
+          fi
+          if [ "$RELEASE_STATUS" = "inProgress" ]; then
+            python3 - "$USER_FRACTION" <<'PY'
+          import math
+          import sys
+          try:
+              fraction = float(sys.argv[1])
+          except ValueError:
+              raise SystemExit("::error::user_fraction must be a number from 0.05 to 0.99")
+          if not math.isfinite(fraction) or not 0.05 <= fraction <= 0.99:
+              raise SystemExit("::error::user_fraction must be from 0.05 to 0.99")
+          PY
+          fi
+          if [ -n "$VERSION_CODE_OVERRIDE" ]; then
+            python3 - "$VERSION_CODE_OVERRIDE" <<'PY'
+          import sys
+          try:
+              version_code = int(sys.argv[1])
+          except ValueError:
+              raise SystemExit("::error::version_code_override must be an integer greater than 69")
+          if version_code <= 69:
+              raise SystemExit("::error::version_code_override must be greater than 69")
+          PY
+          fi
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Install Android 16 SDK (API 36)
+        run: |
+          yes | sdkmanager --licenses > /dev/null 2>&1 || true
+          sdkmanager "platforms;android-36" "build-tools;36.0.0"
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+
+      - name: Decode Production Upload Keystore
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          echo "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/morndel-release.jks"
+          echo "KEYSTORE_FILE=$RUNNER_TEMP/morndel-release.jks" >> "$GITHUB_ENV"
+
+      - name: Build Signed Release AAB (${{ matrix.cap }})
+        working-directory: MORNDEL-Android-Studio-Project
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          PLAY_VERSION_CODE: ${{ inputs.version_code_override }}
+        run: gradle bundle${{ matrix.cap }}Release --no-daemon
+
+      - name: Verify Signed AAB & Stage Artifacts
+        id: stage
+        run: |
+          mkdir -p play-dist-${{ matrix.flavor }}
+          AAB_SRC="MORNDEL-Android-Studio-Project/app/build/outputs/bundle/${{ matrix.flavor }}Release/app-${{ matrix.flavor }}-release.aab"
+          AAB_OUT="play-dist-${{ matrix.flavor }}/MORNDEL-${{ matrix.cap }}-v36.5.0-play-release.aab"
+          MAP_SRC="MORNDEL-Android-Studio-Project/app/build/outputs/mapping/${{ matrix.flavor }}Release/mapping.txt"
+          cp "$AAB_SRC" "$AAB_OUT"
+          jarsigner -verify -strict "$AAB_OUT"
+          sha256sum "$AAB_OUT" | tee "play-dist-${{ matrix.flavor }}/SHA256SUM.txt"
+          if [ -f "$MAP_SRC" ]; then
+            cp "$MAP_SRC" "play-dist-${{ matrix.flavor }}/mapping.txt"
+            echo "mapping_file=play-dist-${{ matrix.flavor }}/mapping.txt" >> "$GITHUB_OUTPUT"
+          else
+            echo "mapping_file=" >> "$GITHUB_OUTPUT"
+          fi
+          echo "aab_file=$AAB_OUT" >> "$GITHUB_OUTPUT"
+
+      - name: Upload Signed AAB to Google Play (${{ inputs.track }})
+        uses: r0adkll/upload-google-play@v1.1.5
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON }}
+          packageName: ${{ matrix.pkg }}
+          releaseFiles: ${{ steps.stage.outputs.aab_file }}
+          tracks: ${{ inputs.track }}
+          releaseName: "36.5.0 (${{ inputs.version_code_override != '' && inputs.version_code_override || '69' }})"
+          status: ${{ inputs.release_status }}
+          userFraction: ${{ inputs.release_status == 'inProgress' && inputs.user_fraction || '' }}
+          mappingFile: ${{ steps.stage.outputs.mapping_file }}
+          whatsNewDirectory: distribution/whatsnew
+          changesNotSentForReview: ${{ inputs.changes_not_sent_for_review }}
+
+      - name: Archive Signed Play AAB & Mapping Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: google-play-aab-${{ matrix.flavor }}-${{ inputs.track }}
+          path: play-dist-${{ matrix.flavor }}/*
+          retention-days: 90
+
+      - name: Clean Up Ephemeral Keystore
+        if: always()
+        run: rm -f "$RUNNER_TEMP/morndel-release.jks"

@@ -915,7 +915,7 @@ bodyHtml=(off?`<div class="lite-row-card warm-left"><div><div class="lite-row-ti
 +liveBands.map(b=>`<button type="button" class="lite-band-btn ${bandFilter===b?'active':''}" data-action="d488" data-a0="${esc(b)}">${esc(formatRadioBandButtonLabel(b,false))} <span class="mono" style="opacity:.82">(${b==='GENRE'?RADIO_GENRES.length-1:(bandCounts[b]||0)})</span></button>`).join('')
 +`</div>`
 +renderRadioGenreDrawerHtml(allSt,{forLite:true})
-+`<div id="liteRadioTuneHost">`+(_radioTuningState.active?`<div class="lite-row-card accent-left mb-10"><div class="lite-row-title">🕊️ Tuning... <span data-no-i18n="1">${esc(bf.station)}</span></div></div>`:'')+`</div>`
++`<div id="liteRadioTuneHost"></div>`
 +`<div class="dual-scroll-head"><span class="badge b-muted mono">${stations.length} stations</span>${renderDualScrollSwitcherHtml()}</div>`+`<div class="dual-scroll-shell ${getDualScrollMode()==='page'?'mode-page':'mode-window'}" data-dual-scroll="1"><div class="dual-scroll-vp"><div id="radioPresetGrid" class="lite-station-grid dual-scroll-box mb-10">`
 +(stations.length
 ?stations.map(s=>{
@@ -1921,7 +1921,7 @@ const env={format:'MORNDEL-E2EE-SYNC-V1',kdf:'PBKDF2-SHA256-210000',cipher:'AES-
 const blob=new Blob([JSON.stringify(env,null,2)],{type:'application/json'});
 const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`MORNDEL-Sync-r${state.syncRev}-${todayISO()}.morndel.sync`;a.click();
 setTimeout(()=>URL.revokeObjectURL(a.href),2000);
-showToast(`☁️ Zero-Knowledge Sync file exported (rev #${state.syncRev})`);
+showToast('☁️ Encrypted private sync file exported');
 }catch(e){showToast('Could not create encrypted sync file');}
 }
 function _mergeByIdList(localArr,remoteArr){
@@ -2017,21 +2017,21 @@ const visRooms=getVisibleSpaces().length;
 const tests=window._v11LastSelfTest||[];
 const passCnt=tests.filter(t=>t.ok).length;
 openModal(
-`<div class="between mb-10"><div><div class="row" style="gap:6px"><span class="badge b-green">MORNDEL</span><span class="badge b-accent">Ready</span></div><div class="card-title mt-10">✨ App Care &amp; Privacy Check</div><div class="card-sub">The Calm, Private Personal OS You Own — Time · Money · Mind · Sound</div></div><button type="button" class="btn btn-sm" data-action="d39" aria-label="Close">✕</button></div>`
+`<div class="between mb-10"><div><div class="row" style="gap:6px"><span class="badge b-green">MORNDEL</span><span class="badge b-accent">Private &amp; Ready</span></div><div class="card-title mt-10">✨ Privacy &amp; Storage</div><div class="card-sub">Everything stays safely on your device — no accounts or tracking.</div></div><button type="button" class="btn btn-sm" data-action="d39" aria-label="Close">✕</button></div>`
 +`<div class="v11-diag-grid mb-10">`
-+`<div class="v11-diag-item"><span>🧠 On-Device AI</span><span class="badge ${ai.hasPromptApi?'b-green':'b-indigo'}">${ai.hasPromptApi?'Prompt API':'Offline NLP'}</span></div>`
-+`<div class="v11-diag-item"><span>🪪 Biometric Passkey</span><span class="badge ${sd.passkeyId?'b-green':(isWebAuthnBiometricSupported()?'b-accent':'b-muted')}">${sd.passkeyId?(sd.passkeyPrf?'PRF Active':'Active'):(isWebAuthnBiometricSupported()?'Ready':'HTTPS Only')}</span></div>`
-+`<div class="v11-diag-item"><span>🚪 Active Rooms</span><span class="badge b-accent mono">${visRooms} / ${SPACES.length}</span></div>`
-+`<div class="v11-diag-item"><span>💾 Local Footprint</span><span class="badge b-green mono">${stor.kb} KB · rev #${state.syncRev||1}</span></div>`
-+`<div class="v11-diag-item"><span>📈 Learned Peak Hour</span><span class="badge b-indigo mono">${bm.peakHour>=0?String(bm.peakHour).padStart(2,'0')+':00':'Learning...'}</span></div>`
-+`<div class="v11-diag-item"><span>🛡️ Privacy &amp; Mode</span><span class="badge b-green">${isLiteMode()?'Lite':'Full'} · Zero Cloud</span></div>`
++`<div class="v11-diag-item"><span>✨ Smart Helper</span><span class="badge b-green">On-Device Ready</span></div>`
++`<div class="v11-diag-item"><span>🪪 Biometric Lock</span><span class="badge ${sd.passkeyId?'b-green':(isWebAuthnBiometricSupported()?'b-accent':'b-muted')}">${sd.passkeyId?'Active':(isWebAuthnBiometricSupported()?'Available':'Unavailable')}</span></div>`
++`<div class="v11-diag-item"><span>🚪 Active Tabs</span><span class="badge b-accent mono">${visRooms} / ${SPACES.length}</span></div>`
++`<div class="v11-diag-item"><span>💾 Device Storage</span><span class="badge b-green mono">${stor.kb} KB</span></div>`
++`<div class="v11-diag-item"><span>📈 Best Focus Hour</span><span class="badge b-indigo mono">${bm.peakHour>=0?String(bm.peakHour).padStart(2,'0')+':00':'Learning'}</span></div>`
++`<div class="v11-diag-item"><span>🛡️ Privacy Mode</span><span class="badge b-green">${isLiteMode()?'Simple':'Full'} · Private</span></div>`
 +`</div>`
 +(tests.length
-?`<div class="kpi mb-10" style="gap:6px"><div class="between"><span class="kpi-lbl">✅ Live Self-Test Results</span><span class="badge ${passCnt===tests.length?'b-green':'b-warm'} mono">${passCnt}/${tests.length} PASS</span></div>`
-+tests.map(t=>`<div class="between" style="font-size:12px"><span>${t.ok?'✅':'⚠️'} <b>${esc(t.name)}</b></span><span class="mono" style="color:var(--text-muted)">${esc(t.detail)}</span></div>`).join('')
+?`<div class="kpi mb-10" style="gap:6px"><div class="between"><span class="kpi-lbl">✅ Health Check</span><span class="badge ${passCnt===tests.length?'b-green':'b-warm'}">${passCnt===tests.length?'All Ready':`${passCnt}/${tests.length} Ready`}</span></div>`
++tests.map(t=>`<div class="between" style="font-size:12px"><span>${t.ok?'✅':'⚠️'} <b>${esc(t.name)}</b></span><span style="color:var(--text-muted)">${t.ok?'Ready':'Needs Attention'}</span></div>`).join('')
 +`</div>`
 :'')
-+`<div class="between" style="gap:8px"><button type="button" class="btn btn-primary btn-sm" data-action="d736">▶ Run Live Self-Test (7 Checks)</button><div class="row" style="gap:6px"><button type="button" class="btn btn-sm btn-soft" data-action="d631">🔐 Vault</button><button type="button" class="btn btn-sm" data-action="d39">Close</button></div></div>`
++`<div class="between" style="gap:8px"><button type="button" class="btn btn-primary btn-sm" data-action="d736">✓ Check App Health</button><div class="row" style="gap:6px"><button type="button" class="btn btn-sm btn-soft" data-action="d631">🔐 Backups &amp; Lock</button><button type="button" class="btn btn-sm" data-action="d39">Done</button></div></div>`
 );
 }
 const GENTLE_HELP_TOPICS={
@@ -2524,7 +2524,7 @@ showToast(`✓ Added “${added.title}” · Synced across Matrix, Schedule & Ca
 function submitDayQuickHubWmThought(ev,iso){
 if(ev&&typeof ev.preventDefault==='function')ev.preventDefault();
 const dt=clampIsoToPresentOrFuture(iso||state.calendar.selectedISO,true);
-const txt=scrubUserText(document.getElementById('dayHubWmInp')?.value||'').trim();
+const txt=scrubUserText(document.getElementById('dayHubWmInp')?.value||document.getElementById('dayHubEvTitle')?.value||'').trim();
 if(!txt){showToast('Type one thought for this day\'s matrix');return;}
 const path=_ensureDayWmPath(dt);
 const node=getWmLayerNode(path,true);
@@ -6851,7 +6851,7 @@ openModal(
 `<div class="between mb-10"><div><div class="row" style="gap:6px"><span class="badge ${allPass?'b-green':'b-warm'}">${cert.passed}/${cert.total} Ready</span></div><div class="card-title mt-10">🛡️ Privacy &amp; App Health</div><div class="card-sub">Live on-device check of your saved backups, reminders, and privacy protection.</div></div><button type="button" class="btn btn-sm" data-action="d39" aria-label="Close">✕</button></div>`
 +`<div class="m14-obs-hero"><div><div style="font-size:15px;font-weight:900;color:var(--text)">${allPass?'✅ Everything is running smoothly':'⚠️ Review highlighted items'}</div><div style="font-size:11.8px;color:var(--text-soft)">All on-device spaces, reminders, and backups are active.</div></div><div class="row" style="gap:6px"><button type="button" class="btn btn-sm btn-primary" data-action="d887">🎯 Priority Now</button><button type="button" class="btn btn-sm btn-soft" data-action="d918">↻ Re-Verify</button></div></div>`
 +`<div class="m14-obs-grid mb-10">${cert.checks.map(c=>`<div class="m14-obs-item ${c.ok?'pass':'warn'}"><span><b>${c.ok?'✓':'!'}</b> ${esc(c.name)}</span><span class="badge ${c.ok?'b-green':'b-warm'} mono">${esc(c.val)}</span></div>`).join('')}</div>`
-+`<div class="between" style="font-size:11.6px;color:var(--text-muted)"><span>Security Perimeter: <b>${cert.sec.score}/100</b> (${esc(cert.sec.mode==='offline_air_gap'?'Air-Gapped':'Active HTTPS Firewall')})</span><div class="row" style="gap:6px"><button type="button" class="btn btn-sm" data-action="d631">🔐 Vault</button></div></div>`
++`<div class="between" style="font-size:11.6px;color:var(--text-muted)"><span>Privacy Protection: <b>${esc(cert.sec.mode==='offline_air_gap'?'Offline Private':'Active On-Device')}</b></span><div class="row" style="gap:6px"><button type="button" class="btn btn-sm" data-action="d631">🔐 Lock &amp; Backups</button></div></div>`
 );
 }
 
@@ -7110,7 +7110,7 @@ openModal(
 +(_v16BankPreviewRows.length
 ?`<div class="between mb-10"><span style="font-size:12.4px;font-weight:800">Detected ${_v16BankPreviewRows.length} entries (${recCount} recurring/bills) · ${selCount} selected</span><button type="button" class="btn btn-primary btn-sm" data-action="d947">✓ Import ${selCount} into Cash Flow</button></div>`
 +`<div class="v16-preview-list">`
-+_v16BankPreviewRows.slice(0,120).map((r,i)=>`<div class="v16-tx-row ${r.recurringDetected?'rec':''}"><input type="checkbox" ${r.selected?'checked':''} data-on-change="d951" data-a0="${i}" aria-label="Select ${esc(r.name)}"><div style="min-width:0"><div style="font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(r.name)}</div><div class="row" style="gap:4px;margin-top:2px"><span class="badge b-muted mono">${esc(r.date)}</span><span class="badge b-accent">${esc(r.category)}</span>${r.recurringDetected?'<span class="badge b-indigo">↻ Monthly</span>':'<span class="badge b-muted">One-Off</span>'}</div></div><div class="mono" style="font-weight:900;color:${r.kind==='income'?'var(--green)':'var(--rose)'}">${r.kind==='income'?'+':'-'}${sym}${r.amount.toFixed(2)}</div></div>`).join('')
++_v16BankPreviewRows.slice(0,120).map((r,i)=>`<div class="v16-tx-row ${r.recurringDetected?'rec':''}"><input type="checkbox" ${r.selected?'checked':''} data-on-change="d951" data-ch0="${i}" aria-label="Select ${esc(r.name)}"><div style="min-width:0"><div style="font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(r.name)}</div><div class="row" style="gap:4px;margin-top:2px"><span class="badge b-muted mono">${esc(r.date)}</span><span class="badge b-accent">${esc(r.category)}</span>${r.recurringDetected?'<span class="badge b-indigo">↻ Monthly</span>':'<span class="badge b-muted">One-Off</span>'}</div></div><div class="mono" style="font-weight:900;color:${r.kind==='income'?'var(--green)':'var(--rose)'}">${r.kind==='income'?'+':'-'}${sym}${r.amount.toFixed(2)}</div></div>`).join('')
 +`</div>`
 :`<div class="we-callout">Choose a bank file above to preview money in, money out, and regular bills before adding them.</div>`)
 );
@@ -7462,7 +7462,7 @@ await joinP2pWithPartnerCode();
 }
 }
 
-// --- PHASE 4: On-Device Built-in AI (Prompt API JSON Schema + Offline NLP) & Private Weekly Brief ---
+// --- PHASE 4: On-Device Built-in AI (On-Device Smart Helper JSON Schema + Offline Smart Helper) & Private Weekly Brief ---
 function _looksLikeCompoundOmniPrompt(raw){
 const s=String(raw||'');
 const hasMoney=/[£$€]\s*\d+(?:\.\d{1,2})?|\bbudget\s+\d+/i.test(s);
@@ -7622,47 +7622,178 @@ renderPrivateWeeklyBriefModal();
 let _fmDialFreq=93.8;
 let _fmScanning=false;
 let _fmScanTimer=0;
+let _fmManualDialActive=false;
 
+function _parseFmFreqValue(st,bf=null){
+if(st&&Number.isFinite(Number(st.freq))){
+const n=Number(st.freq);
+if(n>=87.5&&n<=108.0)return Math.round(n*10)/10;
+}
+const sources=[bf&&bf.frequency,st&&st.band,st&&st.mux].filter(Boolean);
+for(const raw of sources){
+const m=String(raw).match(/(?:^|[^\d.])(8[7-9](?:\.\d+)?|9\d(?:\.\d+)?|10[0-8](?:\.\d+)?)\s*(?:mhz|fm)\b/i);
+if(m){
+const n=Number(m[1]);
+if(Number.isFinite(n)&&n>=87.5&&n<=108.0)return Math.round(n*10)/10;
+}
+}
+return null;
+}
 function getFmDialStations(){
 return getAllStations()
-.filter(s=>Number.isFinite(Number(s.freq))&&Number(s.freq)>=87.5&&Number(s.freq)<=108.0)
-.sort((a,b)=>Number(a.freq)-Number(b.freq));
+.map(s=>{const pf=_parseFmFreqValue(s,null);return pf!==null?Object.assign({},s,{_dialFreq:pf}):null;})
+.filter(Boolean)
+.sort((a,b)=>a._dialFreq-b._dialFreq);
 }
 function _syncFmDialFromActive(){
+if(_fmManualDialActive)return;
 const st=getActiveStation();
-if(st&&Number.isFinite(Number(st.freq))&&Number(st.freq)>=87.5&&Number(st.freq)<=108.0){
-_fmDialFreq=Math.round(Number(st.freq)*10)/10;
-}
+if(!st)return;
+const bf=typeof resolveBroadcastFields==='function'?resolveBroadcastFields(st,null):null;
+const pf=_parseFmFreqValue(st,bf);
+if(pf!==null)_fmDialFreq=pf;
 }
 function _findStationAtFmFreq(freq,tol=0.15){
 const list=getFmDialStations();
 let best=null,bestDiff=999;
 for(const s of list){
-const d=Math.abs(Number(s.freq)-freq);
+const d=Math.abs(s._dialFreq-freq);
 if(d<=tol&&d<bestDiff){best=s;bestDiff=d;}
 }
 return best;
 }
-function _updateFmDialDomOnly(){
-const numEl=document.getElementById('fmDialReadoutNum');
-const nameEl=document.getElementById('fmDialReadoutName');
-const sliderEl=document.getElementById('fmDialRangeInp');
-const scanBtn=document.getElementById('fmAutoScanBtn');
-const fStr=_fmDialFreq.toFixed(1);
-if(numEl)numEl.textContent=fStr;
-if(sliderEl&&Number(sliderEl.value)!==_fmDialFreq)sliderEl.value=fStr;
-const locked=_findStationAtFmFreq(_fmDialFreq,0.12);
-if(nameEl){
-nameEl.textContent=locked?`${locked.icon||'📻'} ${locked.name}`:'Slide or seek the dial to tune';
+function _getActiveTunerDisplayState(){
+const lEl=document.getElementById('localAudioEl');
+const isLocLive=activeLocalIdx>=0&&(localPlayingIntent||(lEl&&!lEl.paused))&&!!localTracks[activeLocalIdx];
+if(isLocLive&&!_fmManualDialActive){
+const tr=localTracks[activeLocalIdx];
+const bf=typeof resolveBroadcastFields==='function'?resolveBroadcastFields(null,tr):{song:tr.title||tr.name};
+return{
+mode:'local',isFm:false,
+freqText:(tr.ext?String(tr.ext).toUpperCase().slice(0,5):'LOCAL'),
+unitText:'MUSIC',
+titleText:`🎵 ${bf.song||tr.title||tr.name||'Local Track'}`,
+badgeText:'● Local',badgeCls:'b-accent',
+fmFreq:_fmDialFreq,pinActive:false
+};
 }
+if(_fmManualDialActive){
+const hit=_findStationAtFmFreq(_fmDialFreq,0.12);
+return{
+mode:'fm',isFm:true,
+freqText:_fmDialFreq.toFixed(1),
+unitText:'FM',
+titleText:hit?`${hit.icon||'📻'} ${hit.name}`:'Slide or seek the dial to tune',
+badgeText:hit?'● Tuned':'FM Tuner',
+badgeCls:hit?'b-green':'b-muted',
+fmFreq:_fmDialFreq,pinActive:true
+};
+}
+const st=getActiveStation();
+const bf=st&&typeof resolveBroadcastFields==='function'?resolveBroadcastFields(st,null):null;
+const r1=document.getElementById('radioAudioEl'),r2=document.getElementById('radioAudioDirectEl');
+const isRadAudible=!!_pureHlsState.active||(r1&&!r1.paused)||(r2&&!r2.paused)||(typeof _v17NativeMedia3Active!=='undefined'&&_v17NativeMedia3Active);
+const isTuning=!!(typeof _radioTuningState!=='undefined'&&_radioTuningState.active);
+const isRadActive=radioPlaying||isRadAudible||isTuning;
+const parsedFm=st?_parseFmFreqValue(st,bf):null;
+if(st&&parsedFm!==null){
+_fmDialFreq=parsedFm;
+const bandHint=bf&&/dab/i.test(String(bf.frequency||'')+' '+String(st.band||''))?'FM·DAB':'FM';
+return{
+mode:'fm',isFm:true,
+freqText:parsedFm.toFixed(1),
+unitText:bandHint,
+titleText:`${st.icon||'📻'} ${bf?.station||st.name||'FM Radio'}`,
+badgeText:isTuning?'🕊️ Tuning...':(isRadActive?'● Live':'● Tuned'),
+badgeCls:isTuning?'b-accent':(isRadActive?'b-green':'b-muted'),
+fmFreq:parsedFm,pinActive:true
+};
+}
+if(st){
+const bandRaw=String((bf&&bf.band)||(typeof stationBandGroup==='function'?stationBandGroup(st):'')||st.band||'WEB').trim();
+const freqRaw=String((bf&&bf.frequency)||'').trim();
+let freqText=bandRaw.toUpperCase().slice(0,8)||'WEB';
+let unitText='LIVE';
+if(st.freqKhz){freqText=String(st.freqKhz);unitText='kHz AM';}
+else if(st.freqSw){freqText=String(st.freqSw);unitText='MHz SW';}
+else if(st.freqSsb){freqText=String(st.freqSsb);unitText=String(st.sideband||'USB');}
+else if(st.freqCb){freqText=`Ch ${st.cbCh||''}`;unitText='CB';}
+else if(/dab\+/i.test(bandRaw+' '+freqRaw)){freqText='DAB+';unitText='DIGITAL';}
+else if(/dab/i.test(bandRaw+' '+freqRaw)){freqText='DAB';unitText='DIGITAL';}
+else if(/(?:am|mw)/i.test(bandRaw)){freqText=(freqRaw.replace(/\s*khz/i,'')||'AM').slice(0,8);unitText='AM';}
+else if(/sw/i.test(bandRaw)){freqText=(freqRaw||'SW').slice(0,8);unitText='SW';}
+else{freqText=bandRaw.toUpperCase().slice(0,8)||'WEB';unitText='STREAM';}
+return{
+mode:'non_fm',isFm:false,
+freqText,unitText,
+titleText:`${st.icon||'📻'} ${bf?.station||st.name||'Live Radio'}`,
+badgeText:isTuning?'🕊️ Tuning...':(isRadActive?'● Live':bandRaw),
+badgeCls:isTuning?'b-accent':(isRadActive?'b-green':'b-muted'),
+fmFreq:_fmDialFreq,pinActive:false
+};
+}
+return{
+mode:'fm',isFm:true,
+freqText:_fmDialFreq.toFixed(1),
+unitText:'FM',
+titleText:'Slide or seek the dial to tune',
+badgeText:'FM Tuner',badgeCls:'b-muted',
+fmFreq:_fmDialFreq,pinActive:false
+};
+}
+function toggleFmTunerDeck(force){
+if(!state.audio)state.audio={};
+const next=typeof force==='boolean'?force:!Boolean(state.audio.fmTunerOpen);
+state.audio.fmTunerOpen=next;
+tactileTick('tap');
+saveState(false);
+document.querySelectorAll('.fm-tuner-deck').forEach(deck=>{
+deck.classList.toggle('is-collapsed',!next);
+const body=deck.querySelector('[data-fm-body]');
+if(body)body.hidden=!next;
+const btn=deck.querySelector('[data-fm-toggle]');
+if(btn){
+btn.textContent=next?'▴ Hide':'▾ Tuner';
+btn.setAttribute('aria-expanded',next?'true':'false');
+}
+});
+}
+function _updateFmDialDomOnly(){
+const disp=_getActiveTunerDisplayState();
+const fStr=_fmDialFreq.toFixed(1);
+const isOpen=Boolean(state?.audio?.fmTunerOpen);
+document.querySelectorAll('.fm-tuner-deck').forEach(deck=>{
+deck.classList.toggle('is-collapsed',!isOpen);
+const body=deck.querySelector('[data-fm-body]');
+if(body)body.hidden=!isOpen;
+const togBtn=deck.querySelector('[data-fm-toggle]');
+if(togBtn){
+togBtn.textContent=isOpen?'▴ Hide':'▾ Tuner';
+togBtn.setAttribute('aria-expanded',isOpen?'true':'false');
+}
+const numEl=deck.querySelector('[data-fm-num]');
+if(numEl)numEl.textContent=disp.freqText;
+const unitEl=deck.querySelector('[data-fm-unit]');
+if(unitEl)unitEl.textContent=disp.unitText;
+const nameEl=deck.querySelector('[data-fm-name]');
+if(nameEl)nameEl.textContent=disp.titleText;
+const badgeEl=deck.querySelector('[data-fm-badge]');
+if(badgeEl){
+badgeEl.textContent=disp.badgeText;
+badgeEl.className=`badge ${disp.badgeCls}`;
+}
+const sliderEl=deck.querySelector('[data-fm-slider]');
+if(sliderEl&&Number(sliderEl.value)!==_fmDialFreq)sliderEl.value=fStr;
+const scanBtn=deck.querySelector('[data-fm-scan]');
 if(scanBtn){
-scanBtn.textContent=_fmScanning?'⏹ Stop':'📡 Scan FM';
+scanBtn.textContent=_fmScanning?'⏹ Stop':'📡 Scan';
 scanBtn.classList.toggle('btn-rose',_fmScanning);
 scanBtn.classList.toggle('btn-primary',!_fmScanning);
 }
-document.querySelectorAll('.fm-dial-pin').forEach(pin=>{
+deck.querySelectorAll('.fm-dial-pin').forEach(pin=>{
 const pf=Number(pin.getAttribute('data-fm-freq'));
-pin.classList.toggle('active',Math.abs(pf-_fmDialFreq)<0.08);
+pin.classList.toggle('active',disp.pinActive&&Math.abs(pf-_fmDialFreq)<0.08);
+});
 });
 }
 function tuneFmDialFrequency(val,autoPlay=true){
@@ -7670,10 +7801,14 @@ const f=Math.max(87.5,Math.min(108.0,Math.round(Number(val)*10)/10));
 if(!Number.isFinite(f))return;
 _fmDialFreq=f;
 const hit=_findStationAtFmFreq(f,0.12);
-_updateFmDialDomOnly();
+_fmManualDialActive=!hit;
 if(hit&&autoPlay){
 tactileTick('nav');
 playRadioStation(hit.id);
+}else if(typeof syncAllAudioWindows==='function'){
+syncAllAudioWindows({keepManualDial:true});
+}else{
+_updateFmDialDomOnly();
 }
 }
 function stepFmDial(delta){
@@ -7681,12 +7816,14 @@ stopFmAutoScan(true);
 const next=Math.max(87.5,Math.min(108.0,Math.round((_fmDialFreq+delta)*10)/10));
 _fmDialFreq=next;
 const hit=_findStationAtFmFreq(next,0.08);
-_updateFmDialDomOnly();
+_fmManualDialActive=!hit;
 if(hit){
 tactileTick('done');
 playRadioStation(hit.id);
 }else{
 tactileTick('tap');
+if(typeof syncAllAudioWindows==='function')syncAllAudioWindows({keepManualDial:true});
+else _updateFmDialDomOnly();
 }
 }
 function seekFmStation(dir){
@@ -7695,17 +7832,18 @@ const list=getFmDialStations();
 if(!list.length)return;
 let target=null;
 if(dir>0){
-target=list.find(s=>Number(s.freq)>_fmDialFreq+0.05)||list[0];
+target=list.find(s=>s._dialFreq>_fmDialFreq+0.05)||list[0];
 }else{
 const rev=[...list].reverse();
-target=rev.find(s=>Number(s.freq)<_fmDialFreq-0.05)||rev[0];
+target=rev.find(s=>s._dialFreq<_fmDialFreq-0.05)||rev[0];
 }
 if(target){
-_fmDialFreq=Math.round(Number(target.freq)*10)/10;
+_fmManualDialActive=false;
+_fmDialFreq=target._dialFreq;
 _updateFmDialDomOnly();
 tactileTick('done');
 playRadioStation(target.id);
-showToast(`📻 Tuned to ${target.freq.toFixed(1)} FM — ${target.name}`);
+showToast(`📻 Tuned to ${target._dialFreq.toFixed(1)} FM — ${target.name}`);
 }
 }
 function stopFmAutoScan(silent=false){
@@ -7721,16 +7859,18 @@ if(isAppOffline()){showToast('🔒 Switch to Online to Auto-Scan live FM streams
 const list=getFmDialStations();
 if(!list.length)return;
 _fmScanning=true;
+_fmManualDialActive=false;
 _updateFmDialDomOnly();
 tactileTick('tap');
 showToast('📻 Scanning FM stations...');
-let idx=list.findIndex(s=>Number(s.freq)>_fmDialFreq+0.05);
+let idx=list.findIndex(s=>s._dialFreq>_fmDialFreq+0.05);
 if(idx<0)idx=0;
 const lockNext=()=>{
 if(!_fmScanning)return;
 const st=list[idx%list.length];
 idx++;
-_fmDialFreq=Math.round(Number(st.freq)*10)/10;
+_fmManualDialActive=false;
+_fmDialFreq=st._dialFreq;
 _updateFmDialDomOnly();
 playRadioStation(st.id);
 };
@@ -7741,35 +7881,37 @@ _fmScanTimer=setInterval(lockNext,6500);
 function renderFmScannerTunerHtml(forLite=false){
 _syncFmDialFromActive();
 const fmList=getFmDialStations();
-const locked=_findStationAtFmFreq(_fmDialFreq,0.12);
+const disp=_getActiveTunerDisplayState();
+const isOpen=Boolean(state?.audio?.fmTunerOpen);
 const pinsHtml=fmList.map(s=>{
-const pct=Math.max(1,Math.min(99,((Number(s.freq)-87.5)/(108.0-87.5))*100));
-const isAct=Math.abs(Number(s.freq)-_fmDialFreq)<0.08;
+const pct=Math.max(1,Math.min(99,((s._dialFreq-87.5)/(108.0-87.5))*100));
+const isAct=disp.pinActive&&Math.abs(s._dialFreq-_fmDialFreq)<0.08;
 const tags=Array.isArray(s.tags)?s.tags:[];
 const cls=tags.includes('reggae')?'reggae':(tags.includes('urban')?'urban':(tags.includes('underground')?'ug':''));
-return `<button type="button" class="fm-dial-pin ${cls} ${isAct?'active':''}" style="left:${pct.toFixed(2)}%" data-fm-freq="${Number(s.freq).toFixed(1)}" data-action="d957" data-a0="${esc(s.id)}" title="${Number(s.freq).toFixed(1)} FM — ${esc(s.name)}" aria-label="${Number(s.freq).toFixed(1)} FM ${esc(s.name)}"></button>`;
+return `<button type="button" class="fm-dial-pin ${cls} ${isAct?'active':''}" style="left:${pct.toFixed(2)}%" data-fm-freq="${s._dialFreq.toFixed(1)}" data-action="d957" data-a0="${esc(s.id)}" title="${s._dialFreq.toFixed(1)} FM — ${esc(s.name)}" aria-label="${s._dialFreq.toFixed(1)} FM ${esc(s.name)}"></button>`;
 }).join('');
-return `<section class="fm-tuner-deck" aria-label="FM Band Scanner and Underground Local Tuner">`
+return `<section class="fm-tuner-deck ${isOpen?'':'is-collapsed'}" aria-label="FM Band Scanner and Active Tuner">`
 +`<div class="fm-tuner-top">`
-+`<div class="row" style="gap:9px;min-width:0;flex:1">`
-+`<div class="fm-freq-readout"><span id="fmDialReadoutNum" class="fm-freq-num" data-no-i18n="1">${_fmDialFreq.toFixed(1)}</span><span class="fm-freq-unit" data-no-i18n="1">FM</span></div>`
-+`<div style="min-width:0;flex:1"><div id="fmDialReadoutName" style="font-size:${forLite?'16px':'14px'};font-weight:850;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" data-no-i18n="1">${locked?`${locked.icon||'📻'} ${esc(locked.name)}`:`Slide or seek the dial to tune`}</div></div>`
++`<div class="row" style="gap:8px;min-width:0;flex:1;flex-wrap:nowrap">`
++`<div class="fm-freq-readout" style="flex-shrink:0"><span id="fmDialReadoutNum" data-fm-num="1" class="fm-freq-num" data-no-i18n="1">${esc(disp.freqText)}</span><span data-fm-unit="1" class="fm-freq-unit" data-no-i18n="1">${esc(disp.unitText)}</span></div>`
++`<div style="min-width:0;flex:1"><div id="fmDialReadoutName" data-fm-name="1" style="font-size:${forLite?'15px':'13.5px'};font-weight:850;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" data-no-i18n="1">${esc(disp.titleText)}</div></div>`
 +`</div>`
-+`<div class="row" style="gap:5px;flex-shrink:0"><span class="badge ${locked?'b-green':'b-muted'}">${locked?'● Tuned':'FM Tuner'}</span><button type="button" class="btn btn-sm btn-soft" style="min-height:26px;padding:2px 8px;font-size:11px" data-action="d961" title="Share this live FM station link">↗ Share</button></div>`
++`<div class="row" style="gap:4px;flex-shrink:0;flex-wrap:nowrap"><span data-fm-badge="1" class="badge ${disp.badgeCls}">${esc(disp.badgeText)}</span><button type="button" class="btn btn-sm btn-soft" style="min-height:26px;padding:2px 7px;font-size:11px" data-action="d961" title="Share this live station link">↗</button><button type="button" class="btn btn-sm" style="min-height:26px;padding:2px 8px;font-size:11px" data-fm-toggle="1" data-action="d958" aria-expanded="${isOpen?'true':'false'}" title="Show or hide Analog FM Tuner dial">${isOpen?'▴ Hide':'▾ Tuner'}</button></div>`
 +`</div>`
++`<div class="fm-tuner-body" data-fm-body="1"${isOpen?'':' hidden'}>`
 +`<div class="fm-dial-track">`
 +`<div class="fm-dial-scale" data-no-i18n="1"><span>87.5</span><span>90</span><span>93.8</span><span>96</span><span>99.5</span><span>102</span><span>105</span><span>108.0</span></div>`
 +`<div class="fm-dial-markers">${pinsHtml}</div>`
-+`<input id="fmDialRangeInp" type="range" min="87.5" max="108.0" step="0.1" value="${_fmDialFreq.toFixed(1)}" data-on-input="d953" aria-label="FM Frequency Dial 87.5 to 108.0 MHz">`
++`<input id="fmDialRangeInp" data-fm-slider="1" type="range" min="87.5" max="108.0" step="0.1" value="${_fmDialFreq.toFixed(1)}" data-on-input="d953" aria-label="FM Frequency Dial 87.5 to 108.0 MHz">`
 +`</div>`
 +`<div class="fm-tuner-btns" role="group" aria-label="FM Scanner Controls">`
 +`<button type="button" class="btn btn-sm" data-action="d954" data-a0="-1" title="Seek previous FM station">« Seek</button>`
 +`<button type="button" class="btn btn-sm" data-action="d955" data-a0="-0.1" title="Step -0.1 MHz">◀ -0.1</button>`
-+`<button type="button" id="fmAutoScanBtn" class="btn btn-sm ${_fmScanning?'btn-rose':'btn-primary'}" data-action="d956" title="Scan FM stations">${_fmScanning?'⏹ Stop':'📡 Scan FM'}</button>`
++`<button type="button" id="fmAutoScanBtn" data-fm-scan="1" class="btn btn-sm ${_fmScanning?'btn-rose':'btn-primary'}" data-action="d956" title="Scan FM stations">${_fmScanning?'⏹ Stop':'📡 Scan'}</button>`
 +`<button type="button" class="btn btn-sm" data-action="d955" data-a0="0.1" title="Step +0.1 MHz">+0.1 ▶</button>`
 +`<button type="button" class="btn btn-sm" data-action="d954" data-a0="1" title="Seek next FM station">Seek »</button>`
 +`</div>`
-
++`</div>`
 +`</section>`;
 }
 
@@ -7828,8 +7970,8 @@ syncNativeAndroidMedia3Vol(_readAudioMasterVol());
 _radioTuningState={active:false,stage:0,stationId:''};
 radioNoSignal=false;
 markStationSignal(st.id,'strong',{rssi:100,codec:'Native Media3'});
-syncNowPlayingLite();
-if(state.activeTab==='audio'){if(!patchRadioPresetUiInPlace())renderWorkspace();}
+if(typeof syncAllAudioWindows==='function')syncAllAudioWindows();else syncNowPlayingLite();
+if(state.activeTab==='audio'){if(!patchRadioPresetUiInPlace({fromBroadcast:true}))renderWorkspace();}
 startLiveMetadataMonitor(st,primaryUrl,token);
 showToast(`📻 ${title} · Live`);
 return true;
@@ -8219,15 +8361,13 @@ const html=
 +`<span class="v22-hub-chip on" title="Always anchored">🎧 Audio (Core)</span>`
 +(['orbit','studio','reset','games','money']).map(hid=>{const meta={orbit:'🧭 Focus',studio:'🎨 Studio',reset:'🌿 Reset',games:'🎮 Games',money:'💷 Money'}[hid];const isOn=!(Array.isArray(state.hiddenHubs)&&state.hiddenHubs.includes(hid));return `<button type="button" class="v22-hub-chip ${isOn?'on':''}" aria-pressed="${isOn?'true':'false'}" data-action="d995" data-a0="${hid}">${isOn?'✓ ':''}${meta}</button>`;}).join('')
 +`</div></div>`
-+`<div class="row" style="justify-content:space-between;gap:6px;flex-wrap:wrap">`
-+(typeof _mdUndoStack!=='undefined'&&_mdUndoStack.length>1?`<button type="button" class="btn btn-sm btn-soft" data-action="d994" title="Undo last state change (Ctrl/Cmd+Z)">↩ Undo (${_mdUndoStack.length-1})</button>`:'')
++`<div class="between" style="gap:6px;flex-wrap:wrap;padding-top:4px"><div class="row" style="gap:6px;flex-wrap:wrap">`
++(typeof _mdUndoStack!=='undefined'&&_mdUndoStack.length>1?`<button type="button" class="btn btn-sm btn-soft" data-action="d994" title="Undo last change (Ctrl/Cmd+Z)">↩ Undo (${_mdUndoStack.length-1})</button>`:'')
 +`<button type="button" class="btn btn-sm btn-soft" data-action="d983" data-a0="history">🗂️ History</button>`
-+`<button type="button" class="btn btn-sm btn-soft" data-action="d20">🧭 Home Portal</button>`
-+`<button type="button" class="btn btn-sm btn-soft" data-action="d18">🗺️ All Spaces</button>`
 +`<button type="button" class="btn btn-sm btn-soft" data-action="d945">✨ Weekly Recap</button>`
 +`<button type="button" class="btn btn-sm btn-soft" data-action="d948">🔗 Sync</button>`
 +`<button type="button" class="btn btn-sm btn-soft" data-action="d1021" title="Share MORNDEL with a friend or family member">📤 Share</button>`
-+`<button type="button" class="btn btn-sm" data-action="d39">Done</button>`
++`</div><button type="button" class="btn btn-sm btn-primary" data-action="d39">Done</button>`
 +`</div>`;
 openModal(html,opts&&opts.inPlace?{inPlace:true}:{});
 }
@@ -9023,3 +9163,253 @@ function getV32TodayCheckIn(){
 const today=todayISO(),log=ensureV32CompanionLog();
 return log.find(x=>x&&x.date===today)||null;
 }
+
+/* ===== MORNDEL v36.5.0 INJECTED: i18n-lock.js ===== */
+(function(global){
+'use strict';
+/**
+ * i18n-lock.js
+ * Isolates proper station names, live ICY/RDS metadata, and broadcast
+ * standards (DAB / DAB+) from internal and browser-level translation.
+ * Includes an idempotent MutationObserver for dynamically rendered cards.
+ */
+
+const CANONICAL_STATIONS = Object.freeze({
+  virgin_uk:        { name: 'Virgin Radio UK',        standard: 'DAB+' },
+  talksport:        { name: 'talkSPORT',              standard: 'DAB+' },
+  absolute_80s:     { name: 'Absolute 80s',           standard: 'DAB'  },
+  planet_rock:      { name: 'Planet Rock',            standard: 'DAB+' },
+  colourful_london: { name: 'Colourful Radio London', standard: 'DAB+' },
+  bbc_r3_unwind:    { name: 'BBC Radio 3 Unwind',     standard: 'DAB+' },
+  smooth_chill:     { name: 'Smooth Chill',           standard: 'DAB+' },
+  gold_uk:          { name: 'Gold Radio UK',          standard: 'DAB'  },
+  mi_soul_london:   { name: 'Mi-Soul London',         standard: 'DAB+' },
+});
+
+/**
+ * Strips any stale/hardcoded "(DAB)" or "(DAB+)" suffix from a title so
+ * the rendered label and badge always derive from one canonical source.
+ */
+function normalizeStationTitle(rawTitle = '') {
+  return rawTitle.replace(/\s*\(DAB\+?\)\s*$/i, '').trim();
+}
+
+/**
+ * Idempotently applies standard HTML + internal attributes to prevent translation.
+ */
+function lockNoTranslate(el, reason = 'proper-noun') {
+  if (!el || el.nodeType !== Node.ELEMENT_NODE) return el;
+
+  if (el.getAttribute('translate') !== 'no') {
+    el.setAttribute('translate', 'no');
+  }
+  if (el.getAttribute('data-i18n-lock') !== reason) {
+    el.setAttribute('data-i18n-lock', reason);
+  }
+  if (!el.classList.contains('notranslate')) {
+    el.classList.add('notranslate');
+  }
+  return el;
+}
+
+/**
+ * Guard helper for your internal i18n DOM walker.
+ * Call this before mutating any text node or element.
+ */
+function isLockedFromTranslation(node) {
+  const el = node?.nodeType === Node.ELEMENT_NODE ? node : node?.parentElement;
+  if (!el) return false;
+  return Boolean(
+    el.closest('[translate="no"], .notranslate, [data-i18n-lock]')
+  );
+}
+
+/**
+ * Renders a locked station title + canonical DAB/DAB+ badge.
+ * Uses a single source of truth so "(DAB)" never conflicts with a "DAB+" badge.
+ */
+function renderStationHeader({ stationId, rawName, standard, includeSuffix = false }) {
+  const canonical = CANONICAL_STATIONS[stationId];
+  const baseName = canonical ? canonical.name : normalizeStationTitle(rawName);
+  const resolvedStandard = (canonical?.standard || standard || '').toUpperCase();
+
+  const wrapper = document.createElement('span');
+  wrapper.className = 'station-header';
+
+  const titleEl = document.createElement('span');
+  titleEl.className = 'station-name';
+  titleEl.textContent = includeSuffix && resolvedStandard
+    ? `${baseName} (${resolvedStandard})`
+    : baseName;
+  lockNoTranslate(titleEl, 'station-name');
+  wrapper.appendChild(titleEl);
+
+  if (resolvedStandard === 'DAB' || resolvedStandard === 'DAB+') {
+    const badgeEl = document.createElement('span');
+    badgeEl.className = `broadcast-badge broadcast-badge--${resolvedStandard.replace('+', 'plus').toLowerCase()}`;
+    badgeEl.textContent = resolvedStandard;
+    lockNoTranslate(badgeEl, 'broadcast-standard');
+    wrapper.appendChild(badgeEl);
+  }
+
+  return wrapper;
+}
+
+/**
+ * Safely writes dynamic ICY/RDS now-playing metadata into a container
+ * without exposing it to translation passes.
+ */
+function setNowPlayingMetadata(el, { artist = '', track = '' } = {}) {
+  if (!el) return;
+  lockNoTranslate(el, 'icy-metadata');
+
+  const parts = [track.trim(), artist.trim()].filter(Boolean);
+  el.textContent = parts.join(' · ');
+}
+
+/**
+ * One-time sweep for existing markup that uses data-station-id,
+ * data-station-name, data-station-card, or data-now-playing.
+ */
+function patchExistingStationDOM(root = document) {
+  if (!root || !root.querySelectorAll) return;
+
+  root.querySelectorAll('[data-station-name], .station-name').forEach((el) => {
+    lockNoTranslate(el, 'station-name');
+  });
+
+  root.querySelectorAll('[data-now-playing], .now-playing-meta').forEach((el) => {
+    lockNoTranslate(el, 'icy-metadata');
+  });
+
+  // Sync any existing "(DAB)" text suffix to match its sibling badge
+  root.querySelectorAll('[data-station-card]').forEach((card) => {
+    const badge = card.querySelector('.broadcast-badge');
+    const nameEl = card.querySelector('.station-name');
+    if (!badge || !nameEl) return;
+
+    const standard = badge.textContent.trim().toUpperCase();
+    const cleaned = normalizeStationTitle(nameEl.textContent);
+    if (/\(DAB\+?\)\s*$/i.test(nameEl.textContent)) {
+      const nextText = `${cleaned} (${standard})`;
+      if (nameEl.textContent !== nextText) {
+        nameEl.textContent = nextText;
+      }
+    }
+    lockNoTranslate(nameEl, 'station-name');
+    lockNoTranslate(badge, 'broadcast-standard');
+  });
+}
+
+/**
+ * Applies a locale dictionary to the DOM while skipping all locked subtrees.
+ */
+function applyLocaleToDOM(root = document.body, dict = {}) {
+  if (!root || !root.querySelectorAll) return;
+  root.querySelectorAll('[data-i18n]').forEach((el) => {
+    if (isLockedFromTranslation(el)) return;
+    const key = el.getAttribute('data-i18n');
+    if (Object.hasOwn(dict, key)) {
+      el.textContent = dict[key];
+    }
+  });
+}
+
+/**
+ * Watches for dynamically injected radio cards and live ICY metadata updates,
+ * applying translation locks automatically without causing re-entrant loops.
+ */
+function observeAndLockStationDOM(root = document.body) {
+  if (!root || typeof MutationObserver === 'undefined') {
+    return { disconnect() {} };
+  }
+
+  // Initial pass for markup already present on boot
+  patchExistingStationDOM(root);
+
+  const pendingRoots = new Set();
+  let rafId = null;
+
+  const flush = () => {
+    rafId = null;
+    pendingRoots.forEach((node) => {
+      if (node.isConnected) {
+        patchExistingStationDOM(node);
+      }
+    });
+    pendingRoots.clear();
+  };
+
+  const schedulePatch = (node) => {
+    const el = node?.nodeType === Node.ELEMENT_NODE ? node : node?.parentElement;
+    if (!el) return;
+
+    const scope =
+      el.closest('[data-station-card], [data-now-playing], .now-playing-meta') || el;
+
+    pendingRoots.add(scope);
+    if (rafId === null) {
+      rafId = requestAnimationFrame(flush);
+    }
+  };
+
+  const observer = new MutationObserver((mutations) => {
+    for (const mutation of mutations) {
+      if (mutation.type === 'characterData') {
+        const parent = mutation.target.parentElement;
+        if (parent?.closest('[data-now-playing], .now-playing-meta, [data-station-card]')) {
+          schedulePatch(parent);
+        }
+        continue;
+      }
+
+      if (mutation.type === 'childList') {
+        for (const node of mutation.addedNodes) {
+          if (node.nodeType !== Node.ELEMENT_NODE) continue;
+
+          if (
+            node.matches?.('[data-station-card], [data-station-name], [data-now-playing], .now-playing-meta') ||
+            node.querySelector?.('[data-station-card], [data-station-name], [data-now-playing], .now-playing-meta')
+          ) {
+            schedulePatch(node);
+          }
+        }
+      }
+    }
+  });
+
+  observer.observe(root, {
+    childList: true,
+    subtree: true,
+    characterData: true,
+  });
+
+  return observer;
+}
+
+const api = {
+  CANONICAL_STATIONS,
+  normalizeStationTitle,
+  lockNoTranslate,
+  isLockedFromTranslation,
+  renderStationHeader,
+  setNowPlayingMetadata,
+  patchExistingStationDOM,
+  applyLocaleToDOM,
+  observeAndLockStationDOM,
+};
+if (typeof global !== 'undefined') {
+  global.MORNDEL_I18N_LOCK = api;
+  if (typeof global.document !== 'undefined') {
+    const init = () => {
+      try { patchExistingStationDOM(global.document); observeAndLockStationDOM(global.document.body || global.document); } catch(_) {}
+    };
+    if (global.document.readyState === 'loading') {
+      global.document.addEventListener('DOMContentLoaded', init, { once: true });
+    } else {
+      init();
+    }
+  }
+}
+})(typeof window !== 'undefined' ? window : globalThis);
+/* ===== END INJECTED: i18n-lock.js ===== */

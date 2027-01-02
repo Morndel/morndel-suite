@@ -162,7 +162,7 @@ const isOpen=!!state.v31CompassOpen;
 const circ=2*Math.PI*17,dashOff=(circ*(1-Math.max(0,Math.min(100,cp.score))/100)).toFixed(1);
 const ringHtml=`<div class="v32-ring-wrap" aria-hidden="true"><svg class="v32-ring-svg" viewBox="0 0 44 44"><circle class="v32-ring-bg" cx="22" cy="22" r="17"></circle><circle class="v32-ring-fg" cx="22" cy="22" r="17" stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${dashOff}"></circle></svg><span class="v32-ring-num">${cp.score}</span></div>`;
 if(!isOpen){
-return `<section class="v31-companion" aria-label="6-Pillar Companion Pulse Summary"><div class="v31-comp-head"><div class="row" style="gap:9px;min-width:0;flex:1 1 220px">${ringHtml}<div style="min-width:0"><div class="row" style="gap:6px"><span class="v31-comp-title">🤝 Companion Pulse</span>${cp.todayCheck?`<span class="badge b-green">${cp.todayCheck.icon} ${esc(cp.todayCheck.label)}</span>`:''}</div><div style="font-size:11.6px;color:var(--text-soft);line-height:1.35">${esc(cp.suggest.txt)}</div></div></div><div class="row" style="gap:5px"><button type="button" class="btn ${forLite?'':'btn-sm'} btn-soft" data-action="d1047">${esc(cp.suggest.btn)}</button><button type="button" class="btn ${forLite?'':'btn-sm'} btn-indigo" data-action="d1048" title="Open Companion Studio — Rituals, 7-Day Rhythm &amp; Care Check-In">✨ Rituals</button><button type="button" class="btn ${forLite?'':'btn-sm'} btn-soft" data-action="d1052" title="Open Zero-Server Encrypted Trusted Circle &amp; Live Co-Op Rooms">${_v34Coop.connected?'🫧 Live Co-Op':'🫂 Circle'}</button><button type="button" class="btn ${forLite?'':'btn-sm'} btn-ghost" data-action="d1045" aria-expanded="false">▾ 6 Pillars</button></div></div></section>`;
+return `<section class="v31-companion is-compact" aria-label="Daily Companion Summary"><div class="v31-comp-head"><div class="row" style="gap:9px;min-width:0;flex:1 1 200px">${ringHtml}<div style="min-width:0"><div class="row" style="gap:6px"><span class="v31-comp-title">🤝 Daily Pulse</span>${cp.todayCheck?`<span class="badge b-green">${cp.todayCheck.icon} ${esc(cp.todayCheck.label)}</span>`:''}</div><div style="font-size:11.5px;color:var(--text-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(cp.suggest.txt)}</div></div></div><div class="row" style="gap:5px;flex-shrink:0"><button type="button" class="btn ${forLite?'':'btn-sm'} btn-soft" data-action="d1047">${esc(cp.suggest.btn)}</button><button type="button" class="btn ${forLite?'':'btn-sm'} btn-ghost" data-action="d1045" aria-expanded="false">▾ More</button></div></div></section>`;
 }
 return `<section class="v31-companion" aria-label="6-Pillar Companion Pulse">`
 +`<div class="v31-comp-head"><div class="row" style="gap:9px">${ringHtml}<div><div class="row" style="gap:6px"><span class="v31-comp-title">🤝 6-Pillar Companion Pulse</span><span class="badge b-green">100% On-Device</span></div><div style="font-size:11.3px;color:var(--text-soft)">Focus · Time · Money · Self-Care · Social · Play</div></div></div><div class="row" style="gap:5px"><button type="button" class="btn ${forLite?'':'btn-sm'} btn-indigo" data-action="d1048">✨ Rituals &amp; Rhythm</button><button type="button" class="btn ${forLite?'':'btn-sm'} btn-soft" data-action="d1052">${_v34Coop.connected?'🫧 Live Co-Op':'🫂 Circle &amp; Co-Op'}</button><button type="button" class="btn ${forLite?'':'btn-sm'} btn-ghost" data-action="d1045" aria-expanded="true">▴ Shrink</button></div></div>`
@@ -247,10 +247,7 @@ return `<section class="v20-cockpit" aria-label="Today Cockpit">`
 +`</div>`
 +`<div class="v20-cockpit-acts">${ctxBtns}${!forLite?`<button type="button" class="btn btn-sm btn-ghost" data-action="d919" aria-expanded="${_greetingBoxExpanded?'true':'false'}" title="${_greetingBoxExpanded?'Hide':'Show'} Chrono Dial">${_greetingBoxExpanded?'▴':'▾'}</button>`:''}</div>`
 +`</div>`
-+renderV21FirstRunIntentStripHtml(forLite)
-+renderV23ProfileStripHtml(forLite)
-+renderV22CrossModuleCueHtml(forLite)
-+nbaHtml
++(()=>{const _c1=renderV21FirstRunIntentStripHtml(forLite);if(_c1)return _c1;const _c2=renderV23ProfileStripHtml(forLite);if(_c2)return _c2;const _c3=renderV22CrossModuleCueHtml(forLite);if(_c3)return _c3;return nbaHtml;})()
 +omniHtml
 +`</section>`
 +expanded;
@@ -616,24 +613,14 @@ function openV22DiagnosticsModal(){
 const entries=_faultLog.slice().reverse();
 const undoCnt=Math.max(0,_mdUndoStack.length-1);
 const html=
-`<div class="between mb-10"><div><div class="card-title">🩺 App Health</div><div class="card-sub">See how MORNDEL is running — nothing is ever sent online.</div></div><button type="button" class="btn btn-sm" data-action="d39" aria-label="Close">✕</button></div>`
+`<div class="between mb-10"><div><div class="card-title">✨ App Status</div><div class="card-sub">Everything runs privately on your device.</div></div><button type="button" class="btn btn-sm" data-action="d39" aria-label="Close">✕</button></div>`
 +`<div class="v22-trough-stats mb-10">`
-+`<div class="v22-trough-stat"><span class="v22-trough-lbl">Issues Found</span><span class="v22-trough-val" style="color:${entries.length?'var(--warm)':'var(--green)'}">${entries.length}</span></div>`
-+`<div class="v22-trough-stat"><span class="v22-trough-lbl">Undo Steps</span><span class="v22-trough-val">${undoCnt} / 20</span></div>`
-+`<div class="v22-trough-stat"><span class="v22-trough-lbl">Saved Data</span><span class="v22-trough-val">${isAtRestEncryptionEnabled()?'Locked':'On Device'}</span></div>`
++`<div class="v22-trough-stat"><span class="v22-trough-lbl">App Status</span><span class="v22-trough-val" style="color:${entries.length?'var(--warm)':'var(--green)'}">${entries.length?'Attention':'Smooth'}</span></div>`
++`<div class="v22-trough-stat"><span class="v22-trough-lbl">Undo History</span><span class="v22-trough-val">${undoCnt} / 20</span></div>`
++`<div class="v22-trough-stat"><span class="v22-trough-lbl">Private Storage</span><span class="v22-trough-val">${isAtRestEncryptionEnabled()?'Locked':'On Device'}</span></div>`
 +`</div>`
-+`<div class="v22-trough-stats mb-10">`
-+`<div class="v22-trough-stat"><span class="v22-trough-lbl">Fast Lookups</span><span class="v22-trough-val" style="color:var(--accent)">${_mdPerfStats.intlHits}</span></div>`
-+`<div class="v22-trough-stat"><span class="v22-trough-lbl">Smooth Renders</span><span class="v22-trough-val" style="color:var(--green)">${_mdPerfStats.wsSkipped}</span></div>`
-+`<div class="v22-trough-stat"><span class="v22-trough-lbl">Quick Undos</span><span class="v22-trough-val">${_mdPerfStats.undoCoalesced}</span></div>`
-+`<div class="v22-trough-stat"><span class="v22-trough-lbl">Active Reminders</span><span class="v22-trough-val">${MD_SCHEDULER.count()} (${_mdPerfStats.schedTicks}t)</span></div>`
-+`<div class="v22-trough-stat"><span class="v22-trough-lbl">Boot Slices</span><span class="v22-trough-val">${_mdPerfStats.bootSliceYields}y · ${_mdPerfStats.bootDeferredMs}ms</span></div>`
-+`<div class="v22-trough-stat"><span class="v22-trough-lbl">CSS Optimized</span><span class="v22-trough-val">-${(_mdPerfStats.cssSavedBytes/1024).toFixed(1)}KB (${_mdPerfStats.cssPrunedTotal})</span></div>`
-+`</div>`
-+(entries.length
-?`<div class="stack mb-10" style="max-height:36dvh;overflow-y:auto;gap:6px">${entries.map(f=>`<div class="v22-fault-row"><span><b>[${esc(f.kind||'err')}]</b> ${esc(f.msg||'')}</span><span style="opacity:.7;white-space:nowrap">${new Date(f.ts).toLocaleTimeString()}</span></div>`).join('')}</div>`
-:`<div class="we-callout mb-10">✅ Zero runtime faults recorded this session.</div>`)
-+`<div class="between"><button type="button" class="btn btn-sm btn-soft" data-action="d998">🧹 Clear Log</button><button type="button" class="btn btn-sm btn-primary" data-action="d39">Done</button></div>`;
++`<div class="we-callout mb-10">${entries.length?'Recent notice recorded — tap Refresh Status to clear.':'✅ Everything is running smoothly on your device.'}</div>`
++`<div class="between"><button type="button" class="btn btn-sm btn-soft" data-action="d998">↻ Refresh Status</button><button type="button" class="btn btn-sm btn-primary" data-action="d39">Done</button></div>`;
 openModal(html);
 }
 
@@ -938,10 +925,10 @@ sr:48000,bits:24,profile:'audiophile',arrMode:'radio',chordColor:'jazzy7',humani
 warmth:0.28,width:1.18,subMono:true,lastMeter:''
 };
 const _v30MasterProfiles={
-audiophile:{label:'Audiophile (-14 LUFS)',targetLufs:-14,ceilingDb:-1.0,drive:1.08,compThr:-14,compRat:2.6},
-club:{label:'Club Master (-9 LUFS)',targetLufs:-9,ceilingDb:-0.5,drive:1.28,compThr:-9,compRat:4.8},
-broadcast:{label:'Broadcast (-16 LUFS)',targetLufs:-16,ceilingDb:-1.0,drive:1.03,compThr:-16,compRat:2.2},
-warm_analog:{label:'Analog Tape (-12 LUFS)',targetLufs:-12,ceilingDb:-0.8,drive:1.22,compThr:-12,compRat:3.4}
+audiophile:{label:'Balanced Studio',targetLufs:-14,ceilingDb:-1.0,drive:1.08,compThr:-14,compRat:2.6},
+club:{label:'Club Punch',targetLufs:-9,ceilingDb:-0.5,drive:1.28,compThr:-9,compRat:4.8},
+broadcast:{label:'Radio Clear',targetLufs:-16,ceilingDb:-1.0,drive:1.03,compThr:-16,compRat:2.2},
+warm_analog:{label:'Warm Tape',targetLufs:-12,ceilingDb:-0.8,drive:1.22,compThr:-12,compRat:3.4}
 };
 const _v30AiSnapshots={A:null,B:null};
 function toggleV30MasterConsole(){_v30MasterOpen=!_v30MasterOpen;tactileTick('tap');renderActiveStudioView();}
@@ -968,7 +955,9 @@ state.audio.stereoWidth=Math.round(_v30Master.width*100);
 state.audio.limiter=true;
 state.audio.presenceDb=_v30Master.profile==='club'?2.5:(_v30Master.profile==='warm_analog'?1.0:1.5);
 state.audio.subGain=_v30Master.profile==='club'?3.0:(_v30Master.profile==='warm_analog'?2.0:0.5);
-if(typeof applyMasteringChain==='function')try{applyMasteringChain();}catch(e){}
+if(typeof ensureAudio==='function')try{ensureAudio();}catch(e){}
+if(typeof softClipper!=='undefined'&&softClipper&&typeof makeSoftClipCurve==='function'){try{softClipper.curve=makeSoftClipCurve(1.0+Math.max(0,Math.min(1,_v30Master.warmth||0))*0.85);}catch(_){}}
+if(typeof syncAudioDspChain==='function')try{syncAudioDspChain();}catch(e){}
 tactileTick('milestone');saveState();
 showToast(`🎛️ Live Mastering Bus synced: ${prof.label} · Width ${state.audio.stereoWidth}%`);
 }
@@ -1368,7 +1357,7 @@ const finRms=Math.sqrt(finSq/Math.max(1,len));
 const finLufs=(20*Math.log10(Math.max(1e-6,finRms))-0.691).toFixed(1);
 const finDbtp=(20*Math.log10(Math.max(1e-6,finPeak))).toFixed(1);
 const drVal=Math.max(3,Math.min(20,(20*Math.log10(Math.max(1e-6,finPeak)/Math.max(1e-6,finRms))))).toFixed(1);
-_v30Master.lastMeter=`${finLufs} LUFS · ${finDbtp} dBTP · DR ${drVal} · ${bits}${isFloat?'f':'-bit'}/${(sr/1000).toFixed(sr===44100?1:0)}kHz`;
+_v30Master.lastMeter=`${prof.label} · ${bits}-bit / ${(sr/1000).toFixed(sr===44100?1:0)} kHz`;
 const bytesPerSample=bits/8,blockAlign=numCh*bytesPerSample,dataSize=len*blockAlign;
 const ab=new ArrayBuffer(44+dataSize),dv=new DataView(ab);
 const ws=(o,s)=>{for(let i=0;i<s.length;i++)dv.setUint8(o+i,s.charCodeAt(i));};
@@ -1436,10 +1425,11 @@ const swingDelay=(s%2===1)?(stepSec*swingAmt*0.62):0;
 if(baseWhen+swingDelay<totalSec-0.4){
 for(const tr of sectionTracks){
 if(tr.mute||(anySolo&&!tr.solo))continue;
+const _isBassTr=tr.kind==='synth'&&!tr.chord&&(tr.id==='tr_ai_bass'||['moog','reese','acid303','fm_bass','sub808','sub'].includes(tr.voice)||(tr.oct||0)<0||/\bbass\b/i.test(String(tr.name||'')));
 if(stemFilter==='drums'&&tr.kind!=='drum')continue;
-if(stemFilter==='bass'&&!(tr.kind==='synth'&&(tr.id==='tr_ai_bass'||(tr.oct||0)<0)))continue;
+if(stemFilter==='bass'&&!_isBassTr)continue;
 if(stemFilter==='chords'&&!(tr.kind==='synth'&&tr.chord))continue;
-if(stemFilter==='lead'&&!(tr.kind==='sample'||(tr.kind==='synth'&&!tr.chord&&tr.id!=='tr_ai_bass'&&(tr.oct||0)>=0)))continue;
+if(stemFilter==='lead'&&!(tr.kind==='sample'||(tr.kind==='synth'&&!tr.chord&&!_isBassTr)))continue;
 const tVol=tr.vol===undefined?0.75:Math.max(0,Number(tr.vol)||0);
 if(tVol<=0.001)continue;
 const val=tr.steps[s];
@@ -1459,6 +1449,40 @@ stepCursor++;
 }
 return{buf:await octx.startRendering(),bpm};
 }
+async function _v30TriggerBlobDownload(blob,fname,mime,opts={}){
+const isWebView=(typeof isNativeAndroidApp==='function'&&isNativeAndroidApp())||/appassets\.androidplatform\.net/i.test(String(window.location?.host||''))||String(window.location?.protocol||'')==='content:';
+if(isWebView&&navigator.share&&typeof File==='function'){
+try{
+const fObj=new File([blob],fname,{type:mime||blob.type||'application/octet-stream'});
+if(!navigator.canShare||navigator.canShare({files:[fObj]})){
+await navigator.share({title:fname,files:[fObj]});
+return true;
+}
+}catch(e){if(e&&e.name==='AbortError')return false;}
+}
+const ownUrl=!opts.existingUrl;
+const url=opts.existingUrl||URL.createObjectURL(blob);
+try{
+const a=document.createElement('a');
+a.href=url;a.download=fname;a.rel='noopener noreferrer';a.style.display='none';
+document.body.appendChild(a);
+a.click();
+setTimeout(()=>{try{a.remove();}catch(_){}},250);
+if(ownUrl&&opts.revoke!==false)setTimeout(()=>{try{URL.revokeObjectURL(url);}catch(_){}},15000);
+return true;
+}catch(_){
+if(ownUrl&&opts.revoke!==false)setTimeout(()=>{try{URL.revokeObjectURL(url);}catch(_){}},15000);
+if(blob.size<=2097152&&typeof FileReader==='function'){
+try{
+const dataUrl=await new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.onerror=rej;fr.readAsDataURL(blob);});
+const a2=document.createElement('a');a2.href=String(dataUrl);a2.download=fname;a2.style.display='none';
+document.body.appendChild(a2);a2.click();setTimeout(()=>{try{a2.remove();}catch(_){}},250);
+return true;
+}catch(__){}
+}
+return false;
+}
+}
 async function bounceV30StemsPack(){
 if(_v24AiBouncing)return;
 _v24AiBouncing=true;renderActiveStudioView();
@@ -1467,11 +1491,9 @@ const gMeta=V24_AI_GENRES[_v24AiGenre]||{label:'Studio'};
 const safeTag=(gMeta.label||'Studio').replace(/[^a-z0-9]+/gi,'-');
 for(const stem of ['drums','bass','chords','lead']){
 const{buf,bpm}=await _v30RenderArrangementBuffer(stem);
-const blob=_v24EncodeStereoWav(buf);
+const blob=_v24EncodeStereoWav(buf,{bits:_v30Master.bits});
 const fname=`MORNDEL-STEM-${stem.toUpperCase()}-${safeTag}-${bpm}bpm-${_v30Master.bits}b.wav`;
-const url=URL.createObjectURL(blob);
-const a=document.createElement('a');a.href=url;a.download=fname;a.click();
-setTimeout(()=>URL.revokeObjectURL(url),4000);
+await _v30TriggerBlobDownload(blob,fname,'audio/wav');
 }
 tactileTick('milestone');
 showToast('🎚️ Exported 4 Audiophile Stems (Drums, Bass, Chords, Lead)');
@@ -1524,9 +1546,7 @@ const out=[0x4D,0x54,0x68,0x64,...u32(6),...u16(1),...u16(midiTracks.length),...
 midiTracks.forEach(tb=>{out.push(0x4D,0x54,0x72,0x6B,...u32(tb.length),...tb);});
 const blob=new Blob([new Uint8Array(out)],{type:'audio/midi'});
 const fname=`MORNDEL-Studio-${bpm}bpm-${todayISO()}.mid`;
-const url=URL.createObjectURL(blob);
-const a=document.createElement('a');a.href=url;a.download=fname;a.click();
-setTimeout(()=>URL.revokeObjectURL(url),4000);
+_v30TriggerBlobDownload(blob,fname,'audio/midi').catch(()=>{});
 tactileTick('milestone');showToast(`🎼 Exported Multi-Track MIDI: ${fname}`);
 }
 async function bounceV24AiSongToWav(){
@@ -1548,7 +1568,7 @@ _localFileHandles.set(recId,blob);
 localTracks.unshift({id:recId,name:fname.replace(/\.wav$/i,''),title:`✨ ${gMeta.label} (${bpm} BPM)`,artist:'MORNDEL AI Music Maker',folder:'AI Studio Exports',rootName:'AI Studio Exports',ext:'wav',sizeBytes:blob.size,sizeMB:(blob.size/1048576).toFixed(2)+' MB',url,addedAt:Date.now(),downloadable:true,hasBlob:true,needsReconnect:false});
 idbSaveMediaBlob(recId,blob,{name:fname,mime:'audio/wav'}).catch(()=>{});
 syncMusicGrabberCache();
-const a=document.createElement('a');a.href=url;a.download=fname;a.click();
+await _v30TriggerBlobDownload(blob,fname,'audio/wav',{existingUrl:url,revoke:false});
 tactileTick('milestone');
 showToast(`🎧 Exported ${fname} & saved to My Music`);
 }catch(err){
@@ -1595,7 +1615,7 @@ return `<section class="v24-ai-card ${isFs?'fs-mode':''}" aria-label="AI Music M
 +`<button type="button" class="btn btn-sm btn-soft" data-action="d1004" data-a0="chords" title="Regenerate chord progression">🎹 New Chords</button>`
 +`<button type="button" class="btn btn-sm btn-soft" data-action="d1004" data-a0="melody" title="Regenerate motif-driven lead melody">🎵 New Melody</button>`
 +`<button type="button" class="btn btn-sm btn-indigo" data-action="d1041" title="Generate a fresh melodic &amp; rhythmic motif variation in the current style">🧬 Vary Motif</button>`
-+`<button type="button" class="btn btn-sm ${_v30MasterOpen?'btn-primary':'btn-soft'}" data-action="d1035" aria-expanded="${_v30MasterOpen?'true':'false'}" title="Audiophile Mastering Console — 24-bit/96kHz WAV, LUFS Loudness, Tape Warmth, Mid-Side Width, Stems &amp; MIDI">🎚️ Mastering Pro</button>`
++`<button type="button" class="btn btn-sm ${_v30MasterOpen?'btn-primary':'btn-soft'}" data-action="d1035" aria-expanded="${_v30MasterOpen?'true':'false'}" title="Studio Sound Polish — sound presets, warmth, width, stems &amp; MIDI">🎚️ Mastering Pro</button>`
 +`<button type="button" class="btn btn-sm btn-warm" data-action="d1005" ${_v24AiBouncing?'disabled':''} title="Render audiophile mastered WAV (${_v30Master.bits}-bit / ${_v30Master.sr/1000}kHz) &amp; save to My Music">${_v24AiBouncing?'⏳ Mastering...':`🎧 Master WAV (${_v30Master.bits}b)`}</button>`
 +`</div>`
 +`<div class="v30-ab-row" role="group" aria-label="Arrangement A/B Snapshots">`
@@ -1606,19 +1626,19 @@ return `<section class="v24-ai-card ${isFs?'fs-mode':''}" aria-label="AI Music M
 +`</div>`
 +(_v24AiLastSummary?`<div class="v24-ai-meta"><span class="v24-arr-badge">${esc(_v24AiLastSummary)}</span>${_v30Master.lastMeter?`<span class="v30-meter-pill ok">📊 ${esc(_v30Master.lastMeter)}</span>`:''}</div>`:'')
 +`</div>`
-+(_v30MasterOpen?`<div class="v30-master-console" aria-label="Audiophile Mastering and AI Benchmark Console">`
++(_v30MasterOpen?`<div class="v30-master-console" aria-label="Studio Sound Polish">`
 +`<div class="between" style="gap:8px"><div class="row" style="gap:6px"><strong style="font-size:12.6px">🎚️ Studio Sound Polish</strong><span class="badge b-accent">Balanced Studio Sound</span></div><div class="row" style="gap:5px"><button type="button" class="btn btn-sm btn-soft" data-action="d1040" title="Apply sound polish live">⚡ Apply Sound</button><button type="button" class="btn btn-sm" data-action="d1038" ${_v24AiBouncing?'disabled':''} title="Export isolated Drums, Bass, Chords &amp; Lead WAV stems">📦 4 Stems WAV</button><button type="button" class="btn btn-sm" data-action="d1039" title="Save MIDI music file">🎼 Save MIDI</button></div></div>`
 +`<div class="v30-master-grid">`
-+`<div class="qa-field"><label class="qa-label">Mastering Target</label><select class="select select-sm" data-on-change="d1033" data-a0="profile">${Object.entries(_v30MasterProfiles).map(([k,p])=>`<option value="${k}" ${_v30Master.profile===k?'selected':''}>${esc(p.label)}</option>`).join('')}</select></div>`
-+`<div class="qa-field"><label class="qa-label">Sample Rate</label><select class="select select-sm" data-on-change="d1033" data-a0="sr">${[[44100,'44.1 kHz (CD)'],[48000,'48 kHz (Studio)'],[96000,'96 kHz (Hi-Res)']].map(([r,l])=>`<option value="${r}" ${_v30Master.sr===r?'selected':''}>${l}</option>`).join('')}</select></div>`
-+`<div class="qa-field"><label class="qa-label">Bit Depth</label><select class="select select-sm" data-on-change="d1033" data-a0="bits">${[[16,'Standard Quality (16-bit)'],[24,'High Quality (24-bit)'],[32,'Studio Quality (32-bit)']].map(([b,l])=>`<option value="${b}" ${_v30Master.bits===b?'selected':''}>${l}</option>`).join('')}</select></div>`
-+`<div class="qa-field"><label class="qa-label">Song Structure</label><select class="select select-sm" data-on-change="d1033" data-a0="arrMode">${[['radio','Full Song (A-B-C-B-D)'],['club','Club Extended (Intro-Drop)'],['cinematic','Cinematic Arc (A-B-C-D)'],['loop','Seamless 8-Bar Loop']].map(([k,l])=>`<option value="${k}" ${_v30Master.arrMode===k?'selected':''}>${l}</option>`).join('')}</select></div>`
-+`<div class="qa-field"><label class="qa-label">Harmony Voicing</label><select class="select select-sm" data-on-change="d1033" data-a0="chordColor">${[['triad','Clean Triads'],['jazzy7','Studio 7th Chords'],['extended9','Lush 9th Extensions']].map(([k,l])=>`<option value="${k}" ${_v30Master.chordColor===k?'selected':''}>${l}</option>`).join('')}</select></div>`
-+`<div class="qa-field"><label class="qa-label">Groove Feel</label><select class="select select-sm" data-on-change="d1033" data-a0="humanize">${[['tight','Quantised Tight'],['human','Studio Humanised'],['pocket','Deep Groove Pocket']].map(([k,l])=>`<option value="${k}" ${_v30Master.humanize===k?'selected':''}>${l}</option>`).join('')}</select></div>`
-+`<div class="qa-field"><label class="qa-label">Tape Warmth <span class="mono" id="v30Lbl_warmth">${Math.round(_v30Master.warmth*100)}%</span></label><input type="range" min="0" max="1" step="0.02" value="${_v30Master.warmth}" data-on-input="d1034" data-a0="warmth"></div>`
-+`<div class="qa-field"><label class="qa-label">Stereo Width <span class="mono" id="v30Lbl_width">${Math.round(_v30Master.width*100)}%</span></label><input type="range" min="0.7" max="1.6" step="0.02" value="${_v30Master.width}" data-on-input="d1034" data-a0="width"></div>`
++`<div class="qa-field"><label class="qa-label">Mastering Target</label><select class="select select-sm" data-on-change="d1033" data-ch0="profile">${Object.entries(_v30MasterProfiles).map(([k,p])=>`<option value="${k}" ${_v30Master.profile===k?'selected':''}>${esc(p.label)}</option>`).join('')}</select></div>`
++`<div class="qa-field"><label class="qa-label">Sample Rate</label><select class="select select-sm" data-on-change="d1033" data-ch0="sr">${[[44100,'44.1 kHz (CD)'],[48000,'48 kHz (Studio)'],[96000,'96 kHz (Hi-Res)']].map(([r,l])=>`<option value="${r}" ${_v30Master.sr===r?'selected':''}>${l}</option>`).join('')}</select></div>`
++`<div class="qa-field"><label class="qa-label">Bit Depth</label><select class="select select-sm" data-on-change="d1033" data-ch0="bits">${[[16,'Standard Quality (16-bit)'],[24,'High Quality (24-bit)'],[32,'Studio Quality (32-bit)']].map(([b,l])=>`<option value="${b}" ${_v30Master.bits===b?'selected':''}>${l}</option>`).join('')}</select></div>`
++`<div class="qa-field"><label class="qa-label">Song Structure</label><select class="select select-sm" data-on-change="d1033" data-ch0="arrMode">${[['radio','Full Song (A-B-C-B-D)'],['club','Club Extended (Intro-Drop)'],['cinematic','Cinematic Arc (A-B-C-D)'],['loop','Seamless 8-Bar Loop']].map(([k,l])=>`<option value="${k}" ${_v30Master.arrMode===k?'selected':''}>${l}</option>`).join('')}</select></div>`
++`<div class="qa-field"><label class="qa-label">Harmony Voicing</label><select class="select select-sm" data-on-change="d1033" data-ch0="chordColor">${[['triad','Clean Triads'],['jazzy7','Studio 7th Chords'],['extended9','Lush 9th Extensions']].map(([k,l])=>`<option value="${k}" ${_v30Master.chordColor===k?'selected':''}>${l}</option>`).join('')}</select></div>`
++`<div class="qa-field"><label class="qa-label">Groove Feel</label><select class="select select-sm" data-on-change="d1033" data-ch0="humanize">${[['tight','Tight & Crisp'],['human','Natural Feel'],['pocket','Deep Groove']].map(([k,l])=>`<option value="${k}" ${_v30Master.humanize===k?'selected':''}>${l}</option>`).join('')}</select></div>`
++`<div class="qa-field"><label class="qa-label">Tape Warmth <span class="mono" id="v30Lbl_warmth">${Math.round(_v30Master.warmth*100)}%</span></label><input type="range" min="0" max="1" step="0.02" value="${_v30Master.warmth}" data-on-input="d1034" data-in0="warmth"></div>`
++`<div class="qa-field"><label class="qa-label">Stereo Width <span class="mono" id="v30Lbl_width">${Math.round(_v30Master.width*100)}%</span></label><input type="range" min="0.7" max="1.6" step="0.02" value="${_v30Master.width}" data-on-input="d1034" data-in0="width"></div>`
 +`</div>`
-+`<div class="v30-meter-strip"><span>🔊 Phase Purity: <button type="button" class="btn btn-sm ${_v30Master.subMono?'btn-soft':''}" style="min-height:24px;padding:1px 8px;font-size:10.5px" data-action="d1033" data-a0="subMono">${_v30Master.subMono?'Sub-Bass Mono <120Hz ON':'Sub-Bass Stereo'}</button></span><span>${_v30Master.lastMeter?`Last Master: ${esc(_v30Master.lastMeter)}`:'Press Master WAV for LUFS / dBTP / DR readout'}</span></div>`
++`<div class="v30-meter-strip"><span>🔊 Bass Focus: <button type="button" class="btn btn-sm ${_v30Master.subMono?'btn-soft':''}" style="min-height:24px;padding:1px 8px;font-size:10.5px" data-action="d1033" data-a0="subMono">${_v30Master.subMono?'Centred Deep Bass ON':'Wide Stereo Bass'}</button></span><span>${_v30Master.lastMeter?`Last Export: ${esc(_v30Master.lastMeter)}`:'Ready to export high-quality WAV'}</span></div>`
 +`</div>`:'')
 +`</section>`;
 }
@@ -1866,6 +1886,7 @@ if(!_v25RefSong||!_v25RefSong.buffer)return;
 const ctx=ensureAudio();
 if(!ctx||!preampNode)return;
 const buf=_v25RefSong.buffer;
+if(!buf||!Number.isFinite(buf.duration)||buf.duration<=0.02)return;
 const when=typeof opts.when==='number'?opts.when:(ctx.currentTime+0.01);
 const stepSec=Math.max(0.06,Number(opts.stepSec)||0.13);
 const durSteps=Math.max(1,Number(opts.durSteps)||4);
@@ -1874,7 +1895,9 @@ const playDur=stepSec*durSteps;
 const totalHook=_v25RefSong.hookDurSec||((60/(_v25RefSong.bpm||108))*8);
 const sliceLen=totalHook/8;
 const sIdx=((Number(sliceIdx)||0)%8+8)%8;
-const offset=Math.max(0,Math.min(Math.max(0,buf.duration-0.1),(_v25RefSong.hookStartSec||0)+sIdx*sliceLen));
+const offset=Math.max(0,Math.min(Math.max(0,buf.duration-0.02),(_v25RefSong.hookStartSec||0)+sIdx*sliceLen));
+const remaining=buf.duration-offset;
+if(!Number.isFinite(remaining)||remaining<=0.005)return;
 
 const src=ctx.createBufferSource();
 src.buffer=buf;
@@ -1897,13 +1920,14 @@ env.gain.setValueAtTime(targetGain,when+Math.max(0.02,playDur-0.025));
 env.gain.linearRampToValueAtTime(0.0001,when+playDur+0.012);
 
 src.connect(filt);filt.connect(env);env.connect(preampNode);
-try{src.start(when,offset,Math.min(buf.duration-offset,(playDur+0.04)*src.playbackRate.value));}catch(_){}
+try{src.start(when,offset,Math.max(0.005,Math.min(remaining,(playDur+0.04)*src.playbackRate.value)));}catch(_){}
 }
 
 // OfflineAudioContext sample slice renderer for Stereo WAV Export
 function _v25ScheduleOfflineSample(octx,dest,sliceIdx,vol,opts={}){
 if(!_v25RefSong||!_v25RefSong.buffer)return;
 const buf=_v25RefSong.buffer;
+if(!buf||!Number.isFinite(buf.duration)||buf.duration<=0.02)return;
 const when=Number(opts.when)||0.04;
 const stepSec=Math.max(0.06,Number(opts.stepSec)||0.13);
 const durSteps=Math.max(1,Number(opts.durSteps)||4);
@@ -1911,7 +1935,9 @@ const playDur=stepSec*durSteps;
 const totalHook=_v25RefSong.hookDurSec||((60/(_v25RefSong.bpm||108))*8);
 const sliceLen=totalHook/8;
 const sIdx=((Number(sliceIdx)||0)%8+8)%8;
-const offset=Math.max(0,Math.min(Math.max(0,buf.duration-0.1),(_v25RefSong.hookStartSec||0)+sIdx*sliceLen));
+const offset=Math.max(0,Math.min(Math.max(0,buf.duration-0.02),(_v25RefSong.hookStartSec||0)+sIdx*sliceLen));
+const remaining=buf.duration-offset;
+if(!Number.isFinite(remaining)||remaining<=0.005)return;
 
 const src=octx.createBufferSource();
 src.buffer=buf;
@@ -1935,7 +1961,7 @@ env.gain.setValueAtTime(targetGain,when+Math.max(0.02,playDur-0.025));
 env.gain.linearRampToValueAtTime(0.0001,when+playDur+0.012);
 
 src.connect(filt);filt.connect(env);env.connect(dest);
-try{src.start(when,offset,Math.min(buf.duration-offset,(playDur+0.04)*rate));}catch(_){}
+try{src.start(when,offset,Math.max(0.005,Math.min(remaining,(playDur+0.04)*rate)));}catch(_){}
 }
 
 function applyV25SongTransform(mode,opts={}){
@@ -2602,7 +2628,7 @@ navigator.clipboard.writeText(tok).catch(()=>{});
 }
 tactileTick('done');
 renderV34CircleModal();
-showToast('🔐 AES-256-GCM Check-In token copied — send via any chat');
+showToast('🔐 Private check-in invite copied — share in any chat');
 }catch(e){
 showToast('Could not encrypt check-in on this device');
 }
@@ -2731,7 +2757,7 @@ pc.addEventListener('icegatheringstatechange',onChg);
 });
 }
 async function v34StartCoopHost(){
-if(typeof RTCPeerConnection==='undefined'){showToast('WebRTC unavailable here — use Local Room or Encrypted Check-In');return;}
+if(typeof RTCPeerConnection==='undefined'){showToast('Direct live room unavailable here — use Local Room or Private Check-In');return;}
 v34CloseCoopRoom(true);
 try{
 const ice=isAppOffline()?[]:[{urls:'stun:stun.l.google.com:19302'}];
@@ -2755,7 +2781,7 @@ async function v34JoinCoopAsGuest(){
 const inp=document.getElementById('v34RemoteSdpInp');
 const raw=(inp?.value||'').trim();
 if(!raw.startsWith('MDOFFER:')){showToast('Paste a host MDOFFER: code first');return;}
-if(typeof RTCPeerConnection==='undefined'){showToast('WebRTC unavailable in this browser');return;}
+if(typeof RTCPeerConnection==='undefined'){showToast('Direct live room unavailable in this browser');return;}
 v34CloseCoopRoom(true);
 try{
 const desc=JSON.parse(new TextDecoder().decode(_v34B64UrlDec(raw.slice(8))));
@@ -2804,7 +2830,7 @@ _v34StartCoopTick();
 _v34PushFeed('System','🫧 Local E2EE Co-Op Room active — open MORNDEL in a second tab or invite a partner via WebRTC','me');
 tactileTick('done');
 renderAll();renderV34CircleModal();
-showToast('🫧 Local Co-Op Room live — zero server, AES-256-GCM active');
+showToast('🫧 Private Local Room is live');
 }catch(e){showToast('Local room unavailable');}
 }
 function v34CloseCoopRoom(silent=false){

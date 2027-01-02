@@ -284,17 +284,20 @@ if(state.activeTab==='audio'){
 if(_v29StageExpanded)return true;
 if(isLiteMode())return true;
 if((state.audioSub||'radio')==='radio')return true;
+if(document.getElementById('radioDeckHost')||document.getElementById('liteRadioDeckHost'))return true;
 }
 return false;
 }
-function syncNowPlayingLite(){
+function syncNowPlayingLite(opts={}){
 const bar=document.getElementById('topNowPlayingBar'),eq=document.getElementById('npEq'),tagTxt=document.getElementById('npTagText'),title=document.getElementById('npTitle'),btn=document.getElementById('npPlayBtn');
 if(!bar||!title)return;
 const r1=document.getElementById('radioAudioEl'),r2=document.getElementById('radioAudioDirectEl'),lEl=document.getElementById('localAudioEl');
 const live=isAnyAudioLive();
 const hideTopNp=hasInlineNowPlayingControls();
 const wasLive=bar.classList.contains('live');
-bar.classList.toggle('live',live&&!hideTopNp);bar.hidden=(!live||hideTopNp);
+bar.classList.toggle('live',live&&!hideTopNp);
+if(hideTopNp)bar.classList.remove('resume-ready');
+bar.hidden=(!live||hideTopNp);
 if(eq)eq.classList.toggle('playing',live);
 if(btn)btn.textContent=live?'⏸':'▶';
 const isRadStreamAudible=!!_pureHlsState.active||(r1&&!r1.paused)||(r2&&!r2.paused);
@@ -335,6 +338,7 @@ if('mediaSession'in navigator)try{navigator.mediaSession.playbackState='paused';
 if(typeof syncAvLoungeAndTodayAudioUi==='function')syncAvLoungeAndTodayAudioUi();
 if(wasLive&&typeof scheduleAndroidWidgetSnapshot==='function')scheduleAndroidWidgetSnapshot();
 if(wasLive&&typeof syncViewportBoundaries==='function')syncViewportBoundaries();
+if(!(opts&&opts.fromBroadcast)&&typeof _updateFmDialDomOnly==='function'){if(typeof _syncFmDialFromActive==='function')_syncFmDialFromActive();_updateFmDialDomOnly();}
 return;
 }
 bar.classList.remove('resume-ready');
@@ -391,6 +395,35 @@ if(typeof _audioFsOpen!=='undefined'&&_audioFsOpen){
 patchAudioFsDeckInPlace();
 patchAudioSearchUiInPlace();
 }
+if(!(opts&&opts.fromBroadcast)&&typeof _updateFmDialDomOnly==='function'){
+if(typeof _syncFmDialFromActive==='function')_syncFmDialFromActive();
+_updateFmDialDomOnly();
+}
+}
+let _inAudioWindowSync=false;
+function syncAllAudioWindows(opts={}){
+if(_inAudioWindowSync)return;
+_inAudioWindowSync=true;
+try{
+if(!opts.keepManualDial&&typeof _fmManualDialActive!=='undefined')_fmManualDialActive=false;
+if(typeof _syncFmDialFromActive==='function')_syncFmDialFromActive();
+if(typeof _updateFmDialDomOnly==='function')_updateFmDialDomOnly();
+syncNowPlayingLite({fromBroadcast:true});
+if(typeof patchRadioPresetUiInPlace==='function')patchRadioPresetUiInPlace({fromBroadcast:true});
+if(typeof _audioFsOpen!=='undefined'&&_audioFsOpen){
+if(typeof patchAudioFsDeckInPlace==='function')patchAudioFsDeckInPlace();
+if(typeof patchAudioSearchUiInPlace==='function')patchAudioSearchUiInPlace();
+const fsOv=document.getElementById('audioFsOverlay');
+if(fsOv){
+const activeId=state.audio?.activeStationId||'';
+const isRadLive=!localPlayingIntent&&(radioPlaying||!!_pureHlsState.active);
+fsOv.querySelectorAll('.audio-fs-card[data-st-id]').forEach(card=>{
+card.classList.toggle('playing',isRadLive&&card.getAttribute('data-st-id')===activeId);
+});
+}
+}
+if(typeof syncAvLoungeAndTodayAudioUi==='function')syncAvLoungeAndTodayAudioUi();
+}finally{_inAudioWindowSync=false;}
 }
 function npTogglePlay(){tactileTick('tap');if(isAnyAudioLive()){stopAllAudio();return;}if(typeof resumeLastAudioSource==='function'&&resumeLastAudioSource(true))return;if(activeLocalIdx>=0&&localTracks[activeLocalIdx])playLocalTrack(activeLocalIdx);else playRadioStation(state.audio.activeStationId);}
 let _activeListenQueue={kind:'none',pool:'',idx:-1,items:[],label:''};
@@ -724,13 +757,14 @@ if(!cands.length||isAppOffline()){
 _radioTuningState={active:false,stage:0,stationId:''};
 saveState();ensureAudio();syncAudioDspChain();
 handleNoRadioSignal(isAppOffline()?'Offline — no carrier':'No signal on frequency');
+syncAllAudioWindows();
 return;
 }
 radioPlaying=true;
 if(typeof recordAudioResumePoint==='function')recordAudioResumePoint('radio',{stationId:st.id,title:st.name||st.station||'',artist:st.band||'Radio',wasPlaying:true});
 _radioTuningState={active:true,stage:1,stationId:st.id};
 _applyIncrementalReceptionBoost(1);
-syncNowPlayingLite();saveState();
+syncAllAudioWindows();saveState();
 fetchLiveStationNowPlaying(st,cands[0]||'').catch(()=>{});
 const bf=resolveBroadcastFields(st);
 if(!opts.silentReconnect)showToast('Tuning, just a moment please...');
@@ -746,8 +780,8 @@ state.audio.healedUrls[st.id]=u;saveState(false);activeMirrorIdx=idx;
 if(!String(mode).includes('webaudio'))bindLiveStreamWatchdog(el,st,u,token);
 startLiveMetadataMonitor(st,u);
 if(!opts.silentReconnect)showToast(`📻 ${typeof tText==='function'?tText('Connected'):'Connected'} — ${bf.station}`,null,{raw:true});
-syncNowPlayingLite();
-if(state.activeTab==='audio'){if((state.audioSub||'radio')==='radio'){if(!patchRadioPresetUiInPlace())renderWorkspace();}else{patchAudioSearchUiInPlace();}}
+syncAllAudioWindows();
+if(state.activeTab==='audio'){if((state.audioSub||'radio')==='radio'){if(!patchRadioPresetUiInPlace({fromBroadcast:true}))renderWorkspace();}else{patchAudioSearchUiInPlace();}}
 };
 const tryListIncremental=async(urlList,isHealed=false,baseStage=1)=>{
 for(let i=0;i<urlList.length;i++){
@@ -1013,7 +1047,7 @@ if(rEl)rEl.pause();if(r2)r2.pause();if(lEl)lEl.pause();
 clearStreamWatchdog();stopLiveMetadataMonitor();destroyActiveHls();stopRfStatic();
 radioNoSignal=false;radioPlaying=false;activeLocalIdx=idx;localPlayingIntent=true;_activeLocalBus='cors';
 if(typeof recordAudioResumePoint==='function')recordAudioResumePoint('local',{trackId:t.id,title:t.title||t.name||'Track',artist:t.artist||t.folder||'',album:t.album||'',remote:!!t.remote,url:t.remote?(t.remoteUrl||t.url||''):'',timeSec:0,wasPlaying:true});
-hydrateLocalTrackId3(t);syncNowPlayingLite();ensureAudio();
+hydrateLocalTrackId3(t);syncAllAudioWindows();ensureAudio();
 const _resumeSeekSec=(typeof _pendingAudioResumeSeekSec==='number'&&_pendingAudioResumeSeekSec>1&&_pendingAudioResumeTrackId===t.id)?_pendingAudioResumeSeekSec:0;
 if(_resumeSeekSec>0){_pendingAudioResumeSeekSec=0;_pendingAudioResumeTrackId='';lEl.addEventListener('loadedmetadata',()=>{try{if(Number.isFinite(lEl.duration)&&_resumeSeekSec<lEl.duration-1.5)lEl.currentTime=_resumeSeekSec;}catch(e){}},{once:true});}
 const tryPlayOn=(el,busName)=>new Promise(resolve=>{
@@ -1040,10 +1074,10 @@ _activeLocalBus='direct';
 ok=await tryPlayOn(r2,'direct');
 }
 if(!ok&&activeLocalIdx===idx){
-localPlayingIntent=false;syncNowPlayingLite();
+localPlayingIntent=false;syncAllAudioWindows();
 showToast('Could not start playback for this stream — trying another version is recommended');
 }else if(ok&&activeLocalIdx===idx){
-syncNowPlayingLite();
+syncAllAudioWindows();
 if(state.activeTab==='audio'){if(!patchAudioSearchUiInPlace())renderWorkspace();}
 }
 }
@@ -3563,7 +3597,7 @@ const a=document.createElement('a');a.href=t.url;a.download=`${(t.name||'track')
 showToast(`⬇ Saving ${t.name}`);
 }
 function renderTrackCardHtml(tr,i,pool){const isF=ensureFavTrackIds().includes(tr.id);const curLoc=(activeLocalIdx>=0&&localTracks[activeLocalIdx])?localTracks[activeLocalIdx]:null;const isPlay=!!(curLoc&&localPlayingIntent&&(curLoc.id===tr.id||(tr.streamUrl&&curLoc.url===tr.streamUrl)));const srcTag=tr._sourceBadge||(tr.isFullLength?'⚡ Full':'🎵 Ready');return `<div class="track-res-card ${isPlay?'playing':''}" data-tr-id="${esc(tr.id)}"><div class="row" style="gap:9px;flex-wrap:nowrap;align-items:center">${tr.artwork?`<img src="${esc(tr.artwork)}" alt="" class="track-art-thumb" loading="lazy">`:`<div class="track-art-thumb">🎵</div>`}<div style="min-width:0;flex:1"><div style="font-weight:800;font-size:12.8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(tr.title)}</div><div style="font-size:11.5px;color:var(--text-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(tr.artist)}${tr.album?' · '+esc(tr.album):''}</div><div class="row" style="gap:4px;margin-top:3px"><span class="badge ${tr.isFullLength?'b-green':'b-muted'}" style="font-size:9.8px">${esc(srcTag)}</span> ${tr.versionTag?`<span class="badge b-warm" style="font-size:9.8px">${esc(tr.versionTag)}</span>`:''} ${tr._feat?`<span class="badge b-indigo" style="font-size:9.8px">Feat.</span>`:''} ${tr.year?`<span class="badge b-muted mono" style="font-size:9.8px">${esc(tr.year)}</span>`:''} ${tr.duration?`<span class="badge b-accent mono" style="font-size:9.8px">${esc(tr.duration)}</span>`:''}</div></div><button type="button" class="btn btn-icon fav-star-btn ${isF?'is-fav':''}" data-action="d834" data-a0="${i}" data-a1="${esc(pool)}" aria-label="Favourite song" title="${isF?'Remove from Favourite Songs':'Add song to Favourites'}">${isF?'★':'☆'}</button></div><div class="row" style="gap:5px"><button type="button" class="btn btn-sm btn-primary" style="flex:1" data-action="d103" data-a0="${i}" data-a1="${esc(pool)}">${isPlay?'● LIVE':'▶ Play'}</button><button type="button" class="btn btn-sm btn-soft" data-action="d104" data-a0="${i}" data-a1="${esc(pool)}" title="Download Audio File">⬇ Save</button><button type="button" class="btn btn-sm" data-action="d846" data-a0="${i}" data-a1="${esc(pool)}" title="All Available Audio Sources &amp; Downloads">⚡</button><button type="button" class="btn btn-sm" data-action="d845" data-a0="${i}" data-a1="${esc(pool)}" title="View Lyrics">📜</button><button type="button" class="btn btn-sm btn-ghost" data-action="d105" data-a0="${i}" data-a1="${esc(pool)}" title="Add to My Music">+Q</button></div></div>`;}
-function stopAllAudio(){if(typeof stopNativeAndroidMedia3Stream==='function')stopNativeAndroidMedia3Stream();if(typeof stopFmAutoScan==='function')stopFmAutoScan(true);if(typeof snapshotAudioResumeBeforeStop==='function')snapshotAudioResumeBeforeStop(false);if(_wtTransmitting)stopWalkiePttTransmit();if(_pulseRec.active)stopPulseLiveVoice();_streamAttemptToken++;clearStreamWatchdog();stopLiveMetadataMonitor();destroyActiveHls();stopRfStatic();radioNoSignal=false;localPlayingIntent=false;synthPadLive=false;if(synthPadTimer){clearTimeout(synthPadTimer);synthPadTimer=null;}const r1=document.getElementById('radioAudioEl'),r2=document.getElementById('radioAudioDirectEl'),lEl=document.getElementById('localAudioEl');if(r1)r1.pause();if(r2)r2.pause();if(lEl)lEl.pause();radioPlaying=false;stopSeq();Object.keys(state.audio.mix).forEach(k=>setMixVal(k,0));syncNowPlayingLite();if(state.activeTab==='audio'){if(!patchRadioPresetUiInPlace())renderWorkspace();}scheduleIdleAudioSuspend();showToast('■ All audio stopped');}
+function stopAllAudio(){if(typeof stopNativeAndroidMedia3Stream==='function')stopNativeAndroidMedia3Stream();if(typeof stopFmAutoScan==='function')stopFmAutoScan(true);if(typeof snapshotAudioResumeBeforeStop==='function')snapshotAudioResumeBeforeStop(false);if(_wtTransmitting)stopWalkiePttTransmit();if(_pulseRec.active)stopPulseLiveVoice();_streamAttemptToken++;clearStreamWatchdog();stopLiveMetadataMonitor();destroyActiveHls();stopRfStatic();radioNoSignal=false;localPlayingIntent=false;synthPadLive=false;if(synthPadTimer){clearTimeout(synthPadTimer);synthPadTimer=null;}const r1=document.getElementById('radioAudioEl'),r2=document.getElementById('radioAudioDirectEl'),lEl=document.getElementById('localAudioEl');if(r1)r1.pause();if(r2)r2.pause();if(lEl)lEl.pause();radioPlaying=false;_radioTuningState={active:false,stage:0,stationId:''};stopSeq();Object.keys(state.audio.mix).forEach(k=>setMixVal(k,0));syncAllAudioWindows();if(state.activeTab==='audio'){if(!patchRadioPresetUiInPlace({fromBroadcast:true}))renderWorkspace();}scheduleIdleAudioSuspend();showToast('■ All audio stopped');}
 function toggleFav(id){const i=state.audio.favIds.indexOf(id);const added=i<0;if(i>=0)state.audio.favIds.splice(i,1);else state.audio.favIds.push(id);tactileTick('tap');saveState(false);syncNowPlayingLite();showToast(added?'★ Station added to Favourites':'Removed station from Favourites');if(state.audio.band!=='FAV'){if(patchRadioPresetUiInPlace()|patchAudioSearchUiInPlace())return;}if(typeof _audioFsOpen!=='undefined'&&_audioFsOpen)renderAudioFullScreenOverlay();if(state.activeTab==='audio')renderWorkspace();}
 function classifyOutputKind(lbl){const s=String(lbl||'');if(/android auto|carplay|car audio|ford|tesla|bmw|vw|mercedes|toyota|honda/i.test(s))return'android_auto';if(/bluetooth|airpods|buds|bose|sony|jbl|sennheiser|beats|headset|wireless/i.test(s))return'bluetooth';if(/aux|3\.5|headphone|line out|line-out/i.test(s))return'aux_35mm';if(/usb|dac|hdmi|displayport|external|studio/i.test(s))return'usb_dac';return'speaker';}
 async function applySinkToBuses(sinkId){for(const t of[actx,document.getElementById('radioAudioEl'),document.getElementById('radioAudioDirectEl'),document.getElementById('localAudioEl')]){if(t&&typeof t.setSinkId==='function'){try{await t.setSinkId(sinkId||'default');}catch(e){}}}}

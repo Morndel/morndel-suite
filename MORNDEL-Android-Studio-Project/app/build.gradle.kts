@@ -13,6 +13,10 @@ android {
         minSdk = 26
         targetSdk = 36
         versionCode = 69
+        val ciPlayVersionCode = System.getenv("PLAY_VERSION_CODE")?.trim()?.toIntOrNull()
+        if (ciPlayVersionCode != null && ciPlayVersionCode > 69) {
+            versionCode = ciPlayVersionCode
+        }
         versionName = "36.5.0"
 
         ndk {
