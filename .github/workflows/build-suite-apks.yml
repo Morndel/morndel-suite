@@ -118,12 +118,13 @@ jobs:
           if [ -z "$PLAY_SA_JSON" ]; then echo "::error::Missing GOOGLE_PLAY_SERVICE_ACCOUNT_JSON"; missing=1; fi
           if [ "$missing" -ne 0 ]; then exit 1; fi
       - name: Decode optional production keystore
-        if: ${{ secrets.KEYSTORE_BASE64 != '' }}
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
         run: |
-          echo "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/morndel-release.jks"
-          echo "KEYSTORE_FILE=$RUNNER_TEMP/morndel-release.jks" >> "$GITHUB_ENV"
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/morndel-release.jks"
+            echo "KEYSTORE_FILE=$RUNNER_TEMP/morndel-release.jks" >> "$GITHUB_ENV"
+          fi
       - name: Build ${{ matrix.cap }} Release APK & Play AAB
         working-directory: MORNDEL-Android-Studio-Project
         env:
