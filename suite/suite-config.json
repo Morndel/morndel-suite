@@ -5,7 +5,7 @@
   "minSdk": 26,
   "targetSdk": 36,
   "coreFile": "core/MORNDEL-v36.4.0-Core.html",
-  "coreSha256": "2ee758f0fba6acedfbb92b89734e509360ca6b31e24f4d9c0d32cb3439ef122d",
+  "coreSha256": "5783278549709c4b9faec9776189e515214b597cb23edd63580fb2c65e937f10",
   "apps": [
     {
       "id": "audio",

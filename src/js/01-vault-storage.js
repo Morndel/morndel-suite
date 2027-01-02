@@ -1712,7 +1712,8 @@ const bf=resolveBroadcastFields(st,null);
 const deckTitle=bf.song?bf.song:bf.station;
 const deckSubParts=[bf.song?bf.artist:'',bf.show,bf.song?bf.station:'',bf.frequency,bf.location].filter(Boolean);
 const deckSub=deckSubParts.join(' · ')||(st.band||'Live Radio');
-return `<div class="radio-sym-deck"><div class="radio-sym-head"><div class="radio-sym-title" data-no-i18n="1">${esc(st.icon||'📻')} ${esc(deckTitle)}</div>${deckSub?`<div class="radio-sym-sub" data-no-i18n="1">${esc(deckSub)}</div>`:''}</div>${_v29StageExpanded?'':`<div class="radio-sym-transport" role="group" aria-label="Radio Transport Controls"><button type="button" class="btn" data-action="d5" aria-label="Previous station" title="Previous station">⏮ Prev</button><button type="button" class="btn btn-play-center ${isRadLive?'btn-rose':'btn-primary'}" data-action="d483">${isRadLive?'⏹ Stop':'▶ Play'}</button><button type="button" class="btn" data-action="d7" aria-label="Next station" title="Next station">Next ⏭</button></div>`}<div class="row" style="gap:6px;justify-content:center"><button type="button" class="btn btn-sm fav-star-btn ${state.audio.favIds.includes(st.id)?'is-fav':''}" data-fav-id="${esc(st.id)}" data-action="d490" data-a0="${esc(st.id)}">${state.audio.favIds.includes(st.id)?'★ In Favourites':'☆ Add to Favourites'}</button></div>${(isRadLive||_grabCue.open)?`<button type="button" class="btn btn-sm ${_grabCue.status==='ready'&&_grabCue.matches.length?'grab-ready-btn':'btn-soft'}" id="radioGrabBtn" data-action="d484" title="Identify and save the tune currently playing">${_grabCue.status==='searching'?'⏳ Finding...':'⚡ Grab Now'}</button>`:''}</div>${renderGrabCueDockHtml()}${_radioTuningState.active?`<div class="between mb-10" style="padding:7px 12px;border-radius:11px;background:var(--accent-soft);border:1px solid var(--border)"><span class="rx-calm-pill">🕊️ Tuning...</span><span style="font-size:11.2px;color:var(--text-soft)" data-no-i18n="1">${esc(bf.station)}</span></div>`:''}`;
+const tuneBadgeHtml=_radioTuningState.active?`<span class="rx-calm-pill" style="margin-left:6px;vertical-align:middle">🕊️ Tuning...</span>`:'';
+return `<div class="radio-sym-deck"><div class="radio-sym-head"><div class="radio-sym-title" data-no-i18n="1">${esc(st.icon||'📻')} ${esc(deckTitle)}${tuneBadgeHtml}</div>${deckSub?`<div class="radio-sym-sub" data-no-i18n="1">${esc(deckSub)}</div>`:''}</div>${_v29StageExpanded?'':`<div class="radio-sym-transport" role="group" aria-label="Radio Transport Controls"><button type="button" class="btn" data-action="d5" aria-label="Previous station" title="Previous station">⏮ Prev</button><button type="button" class="btn btn-play-center ${isRadLive?'btn-rose':'btn-primary'}" data-action="d483">${isRadLive?'⏹ Stop':'▶ Play'}</button><button type="button" class="btn" data-action="d7" aria-label="Next station" title="Next station">Next ⏭</button></div>`}<div class="row" style="gap:6px;justify-content:center"><button type="button" class="btn btn-sm fav-star-btn ${state.audio.favIds.includes(st.id)?'is-fav':''}" data-fav-id="${esc(st.id)}" data-action="d490" data-a0="${esc(st.id)}">${state.audio.favIds.includes(st.id)?'★ In Favourites':'☆ Add to Favourites'}</button></div>${(isRadLive||_grabCue.open)?`<button type="button" class="btn btn-sm ${_grabCue.status==='ready'&&_grabCue.matches.length?'grab-ready-btn':'btn-soft'}" id="radioGrabBtn" data-action="d484" title="Identify and save the tune currently playing">${_grabCue.status==='searching'?'⏳ Finding...':'⚡ Grab Now'}</button>`:''}</div>${renderGrabCueDockHtml()}`;
 }
 function renderLiteRadioDeckInnerHtml(){
 const st=getActiveStation(),live=isAnyAudioLive();
@@ -1733,14 +1734,15 @@ const seekPct=(isLocLive&&lEl&&Number.isFinite(lEl.duration)&&lEl.duration>0)?Ma
 const transportRow=isLocLive
 ?`<div class="radio-sym-transport cols-5" role="group" aria-label="Playback Controls"><button type="button" class="btn" data-action="d5" aria-label="Previous" title="Previous">⏮</button><button type="button" class="btn btn-soft" data-action="d714" aria-label="Rewind 15 seconds" title="Rewind 15 seconds">⏪ 15s</button><button type="button" class="btn btn-play-center ${live?'btn-rose':'btn-primary'}" data-action="d6">${live?'⏹ STOP':'▶ PLAY'}</button><button type="button" class="btn btn-soft" data-action="d715" aria-label="Forward 15 seconds" title="Forward 15 seconds">15s ⏩</button><button type="button" class="btn" data-action="d7" aria-label="Next" title="Next">⏭</button></div>`
 :`<div class="radio-sym-transport" role="group" aria-label="Radio Transport Controls"><button type="button" class="btn" data-action="d5" aria-label="Previous station" title="Previous station">⏮ Prev</button><button type="button" class="btn btn-play-center ${live?'btn-rose':'btn-primary'}" data-action="d6">${live?'⏹ STOP':'▶ PLAY'}</button><button type="button" class="btn" data-action="d7" aria-label="Next station" title="Next station">Next ⏭</button></div>`;
-return `<div style="min-width:0;width:100%"><div class="lite-h1" data-no-i18n="1">${esc(heroIcon)} ${esc(heroPrimary)}</div>${heroSub?`<div class="lite-lead" data-no-i18n="1" style="margin:2px auto 0">${esc(heroSub)}</div>`:''}</div>`
+const liteTunePill=(!isLocLive&&_radioTuningState.active)?`<span class="rx-calm-pill" style="margin-left:8px;vertical-align:middle">🕊️ Tuning...</span>`:'';
+return `<div style="min-width:0;width:100%"><div class="lite-h1" data-no-i18n="1">${esc(heroIcon)} ${esc(heroPrimary)}${liteTunePill}</div>${heroSub?`<div class="lite-lead" data-no-i18n="1" style="margin:2px auto 0">${esc(heroSub)}</div>`:''}</div>`
 +(isLocLive?`<div class="lite-seek-row"><span class="mono" id="liteTrackTimeLbl" data-no-i18n="1" style="font-size:13.5px;font-weight:850;min-width:74px">${esc(durStr?`${curTimeStr} / ${durStr}`:curTimeStr)}</span><input id="liteTrackSeekRng" type="range" min="0" max="100" step="1" value="${seekPct}" data-on-input="d716" aria-label="Track position"></div>`:'')
 +(_v29StageExpanded?'':transportRow)
 +(!isLocLive&&(isRadLive||_grabCue.open)?`<button type="button" class="btn ${_grabCue.status==='ready'&&_grabCue.matches.length?'grab-ready-btn':'btn-soft'}" style="min-width:180px" data-action="d484">${_grabCue.status==='searching'?'⏳ Finding...':'⚡ Grab Now'}</button>`:'')
 +`<div class="lite-vol-bar" style="width:100%"><button type="button" class="btn" data-action="d717">🔉 Quieter</button><div class="lite-vol-center"><input id="liteVolRange" type="range" min="0" max="1" step="0.02" value="${_readAudioMasterVol()}" style="flex:1 1 auto" data-on-input="d481" aria-label="Volume"><span class="mono" id="liteVolPctLbl" data-no-i18n="1" style="font-size:18px;font-weight:900;min-width:50px;text-align:center">${volPct}%</span></div><button type="button" class="btn" data-action="d718">🔊 Louder</button></div>`
 +renderGrabCueDockHtml();
 }
-function patchRadioPresetUiInPlace(){
+function patchRadioPresetUiInPlace(opts={}){
 if(state.activeTab!=='audio'||(state.audioSub||'radio')!=='radio')return false;
 const grid=document.getElementById('radioPresetGrid');
 if(!grid)return false;
@@ -1760,8 +1762,7 @@ if(typeof setTranslatedHtml==='function')setTranslatedHtml(liteDeck,html);else l
 }
 const liteTune=document.getElementById('liteRadioTuneHost');
 if(liteTune){
-const st=getActiveStation(),bf=resolveBroadcastFields(st,null);
-liteTune.innerHTML=_radioTuningState.active?`<div class="lite-row-card accent-left mb-10"><div class="lite-row-title">🕊️ Tuning... <span data-no-i18n="1">${esc(bf.station)}</span></div></div>`:'';
+liteTune.innerHTML='';
 }
 grid.querySelectorAll('[data-st-id]').forEach(card=>{
 card.classList.toggle('playing',card.getAttribute('data-st-id')===activeId);
@@ -1775,6 +1776,10 @@ btn.classList.toggle('btn-warm',isFav);
 btn.classList.toggle('btn-ghost',!isFav);
 }
 });
+if(!(opts&&opts.fromBroadcast)){
+if(typeof _syncFmDialFromActive==='function')_syncFmDialFromActive();
+if(typeof _updateFmDialDomOnly==='function')_updateFmDialDomOnly();
+}
 if(Math.abs(grid.scrollTop-savedGridTop)>1)grid.scrollTop=savedGridTop;
 if(Math.abs((window.scrollY||0)-savedWinY)>2)try{window.scrollTo(0,savedWinY);}catch(e){}
 const bk=String(state.audio?.band||'ALL')+'::'+String(_radioPresetFilter||'');

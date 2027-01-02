@@ -171,7 +171,7 @@ d135(event,_a){copyPardnerSummary('sms')},
 d136(event,_a){launchPardnerShareApp('wa')},
 d137(event,_a){downloadPardnerReceiptPng()},
 d138(event,_a){window.print()},
-d139(event,_a){event.preventDefault();const _wn=getWmLayerNode(state.wmPath,true),_wi=Number(_a[0]),_ws=_wn.slots[_wi];_ws.text=scrubUserText(document.getElementById('wmEditInp').value).trim();_ws.rolling=!!document.getElementById('wmRollChk')?.checked;const _wd=String(document.getElementById('wmEditDate')?.value||'').trim();_ws.dateIso=clampIsoToPresentOrFuture(_wd,false);_ws.alarmDate=_ws.dateIso;const _wt=String(document.getElementById('wmEditTime')?.value||'').trim();if(/^\d{2}:\d{2}$/.test(_wt))_ws.alarmTime=_wt;if(typeof syncWmSlotToNeuralRoot==='function')syncWmSlotToNeuralRoot(_ws,state.wmPath);_pruneEmptyWmNode(state.wmPath);saveState();pulseNeuralRootNetwork('wm');closeModal();renderNavs();renderWorkspace()},
+d139(event,_a){event.preventDefault();const _wn=getWmLayerNode(state.wmPath,true),_wi=Number(_a[0]),_ws=_wn.slots[_wi];_ws.text=scrubUserText(document.getElementById('wmEditInp').value).trim();const _wrc=document.getElementById('wmRollChk');if(_wrc)_ws.rolling=!!_wrc.checked;const _wd=String(document.getElementById('wmEditDate')?.value||'').trim();_ws.dateIso=clampIsoToPresentOrFuture(_wd,false);_ws.alarmDate=_ws.dateIso;const _wt=String(document.getElementById('wmEditTime')?.value||'').trim();if(/^\d{2}:\d{2}$/.test(_wt))_ws.alarmTime=_wt;if(typeof syncWmSlotToNeuralRoot==='function')syncWmSlotToNeuralRoot(_ws,state.wmPath);_pruneEmptyWmNode(state.wmPath);saveState();pulseNeuralRootNetwork('wm');closeModal();renderNavs();renderWorkspace()},
 d140(event,_a){addDraftCountdownAlert()},
 d141(event,_a){applyCountdownPresetPack('sameday')},
 d142(event,_a){applyCountdownPresetPack('standard')},
@@ -914,9 +914,9 @@ d878(event,_a){closeModal();navigateTo('studio',{sub:'mindmap'});setTimeout(()=>
 d879(event,_a){closeModal();toggleCalmFocusTunnel()},
 d880(event,_a){closeModal();navigateTo('audio',{sub:'search'});clearMusicSearch('musicSearchInp')},
 d881(event,_a){openNearestChronometricTarget()},
-d882(event,_a){event.stopPropagation();clearRadioSearch(_a[0]||'rbSearchInp')},
+d882(event,_a){event.stopPropagation();if(typeof clearRadioPresetFilter==='function')clearRadioPresetFilter();clearRadioSearch(_a[0]||'rbSearchInp')},
 d883(event,_a){event.stopPropagation();clearRadioPresetFilter()},
-d884(event,_a){syncRadioSearchClearBtn(this.value,_a[0]||'rbSearchClearBtn')},
+d884(event,_a){syncRadioSearchClearBtn(this.value,_a[0]||'rbSearchClearBtn');if(typeof filterRadioPresetsSmooth==='function')filterRadioPresetsSmooth(this.value);},
 d885(event,_a){event.preventDefault();searchWorldwideRadio('audioFsRadioSearchInp')},
 d886(event,_a){submitCalendarInlineAdd(event,_a[0])},
 d887(event,_a){openPriorityNowOverlay(false)},
@@ -989,8 +989,8 @@ d953(event,_a){tuneFmDialFrequency(this.value,true)},
 d954(event,_a){seekFmStation(Number(_a[0])||1)},
 d955(event,_a){stepFmDial(Number(_a[0])||0.1)},
 d956(event,_a){toggleFmAutoScan()},
-d957(event,_a){stopFmAutoScan(true);const st=getAllStations().find(x=>x.id===_a[0]);if(st&&st.freq){_fmDialFreq=Math.round(Number(st.freq)*10)/10;_updateFmDialDomOnly();}playRadioStation(_a[0])},
-d958(event,_a){},
+d957(event,_a){stopFmAutoScan(true);_fmManualDialActive=false;const st=getAllStations().find(x=>x.id===_a[0]);const pf=st&&typeof _parseFmFreqValue==='function'?_parseFmFreqValue(st,null):null;if(pf!==null){_fmDialFreq=pf;_updateFmDialDomOnly();}playRadioStation(_a[0])},
+d958(event,_a){toggleFmTunerDeck()},
 d959(event,_a){const q=String(_a[0]||'').trim();if(!q)return;const inp=document.getElementById('musicSearchInp')||document.getElementById('liteMusicSearchInp')||document.getElementById('audioFsSearchInp');if(inp)inp.value=q;searchMusicCatalog(q,{stayInTab:!!_audioFsOpen});},
 d960(event,_a){sharePriorityNowFocusCard()},
 d961(event,_a){shareCurrentFmStation()},
@@ -1030,7 +1030,7 @@ d994(event,_a){undoV22LastAction()},
 d995(event,_a){toggleV22HubVisibility(_a[0])},
 d996(event,_a){openV22DiagnosticsModal()},
 d997(event,_a){triageMiddayOverload()},
-d998(event,_a){_faultLog.length=0;openV22DiagnosticsModal();showToast('🧹 Diagnostics log cleared')},
+d998(event,_a){_faultLog.length=0;openV22DiagnosticsModal();showToast('✨ App status refreshed')},
 d999(event,_a){applyV23LifeProfile(_a[0],{fromModal:_a[1]==='modal'})},
 d1000(event,_a){openV23LifeFocusPickerModal()},
 d1001(event,_a){state.moneySub='pardner';navigateTo('money',{sub:'pardner'})},
@@ -1164,6 +1164,13 @@ for(let i=0;i<8;i++){
 const v=el.getAttribute(prefix+i);
 if(v===null)break;
 out.push(v);
+}
+if(!out.length&&prefix!=='data-a'&&!el.hasAttribute('data-action')){
+for(let i=0;i<8;i++){
+const v=el.getAttribute('data-a'+i);
+if(v===null)break;
+out.push(v);
+}
 }
 return out;
 }

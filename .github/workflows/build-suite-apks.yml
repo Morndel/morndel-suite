@@ -16,6 +16,27 @@ on:
         description: 'GitHub Release tag'
         type: string
         default: 'v36.5.0-suite'
+      publish_google_play:
+        description: 'Also upload signed AABs directly to Google Play Console'
+        type: boolean
+        default: false
+      play_track:
+        description: 'Google Play track when publish_google_play is true'
+        type: choice
+        default: 'production'
+        options:
+          - production
+          - internal
+          - alpha
+          - beta
+      play_status:
+        description: 'Google Play release status when publish_google_play is true'
+        type: choice
+        default: 'completed'
+        options:
+          - completed
+          - draft
+          - inProgress
 
 permissions:
   contents: read
@@ -72,14 +93,32 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
       - name: Install Android 16 SDK (API 36)
         run: |
-          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
-          yes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true
-          "$SDKMANAGER" "platforms;android-36" "build-tools;36.0.0"
+          yes | sdkmanager --licenses > /dev/null 2>&1 || true
+          sdkmanager "platforms;android-36" "build-tools;36.0.0"
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.11.1'
+      - name: Require signing and Google Play secrets
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.publish_google_play == true }}
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          PLAY_SA_JSON: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON }}
+        run: |
+          missing=0
+          if [ -z "$KEYSTORE_BASE64" ]; then echo "::error::Missing KEYSTORE_BASE64"; missing=1; fi
+          if [ -z "$KEYSTORE_PASSWORD" ]; then echo "::error::Missing KEYSTORE_PASSWORD"; missing=1; fi
+          if [ -z "$KEY_ALIAS" ]; then echo "::error::Missing KEY_ALIAS"; missing=1; fi
+          if [ -z "$KEY_PASSWORD" ]; then echo "::error::Missing KEY_PASSWORD"; missing=1; fi
+          if [ -z "$PLAY_SA_JSON" ]; then echo "::error::Missing GOOGLE_PLAY_SERVICE_ACCOUNT_JSON"; missing=1; fi
+          if [ "$missing" -ne 0 ]; then exit 1; fi
       - name: Decode optional production keystore
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
@@ -95,6 +134,11 @@ jobs:
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: gradle assemble${{ matrix.cap }}Release bundle${{ matrix.cap }}Release --no-daemon
+      - name: Verify Google Play AAB signature
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.publish_google_play == true }}
+        run: |
+          AAB="MORNDEL-Android-Studio-Project/app/build/outputs/bundle/${{ matrix.flavor }}Release/app-${{ matrix.flavor }}-release.aab"
+          jarsigner -verify -strict "$AAB"
       - name: Stage, Verify Signature & Upload Artifact
         run: |
           mkdir -p dist-${{ matrix.flavor }}
@@ -136,7 +180,7 @@ jobs:
           name: MORNDEL Suite ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || inputs.release_tag }} (6 Dedicated Apps + Flagship Android 16 APKs & Play AABs)
           body: |
             ## MORNDEL Suite v36.5.0 — Full Engine Parity, Zero Drift
-            Compiled deterministically from canonical `MORNDEL v36.4.0` core (`SHA-256 2ee758f0fba6acedfbb92b89734e509360ca6b31e24f4d9c0d32cb3439ef122d`):
+            Compiled deterministically from canonical `MORNDEL v36.4.0` core (`SHA-256 5783278549709c4b9faec9776189e515214b597cb23edd63580fb2c65e937f10`):
             - **MORNDEL Audio** (`uk.morndel.audio`)
             - **MORNDEL Plan** (`uk.morndel.plan`)
             - **MORNDEL Studio** (`uk.morndel.studio`)
@@ -149,3 +193,71 @@ jobs:
             release-dist/*.aab
             release-dist/*.html
             release-dist/SHA256SUMS.txt
+
+  publish-google-play:
+    name: Upload ${{ matrix.cap }} AAB → Google Play (${{ inputs.play_track }})
+    needs: build-flavors
+    if: github.event_name == 'workflow_dispatch' && inputs.publish_google_play == true
+    runs-on: ubuntu-latest
+    environment: google-play-production
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - flavor: audio
+            cap: Audio
+            pkg: uk.morndel.audio
+          - flavor: plan
+            cap: Plan
+            pkg: uk.morndel.plan
+          - flavor: studio
+            cap: Studio
+            pkg: uk.morndel.studio
+          - flavor: games
+            cap: Games
+            pkg: uk.morndel.games
+          - flavor: money
+            cap: Money
+            pkg: uk.morndel.money
+          - flavor: reset
+            cap: Reset
+            pkg: uk.morndel.reset
+          - flavor: one
+            cap: One
+            pkg: uk.morndel.app
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify Production Signing & Google Play Secrets
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          PLAY_SA_JSON: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ] || [ -z "$PLAY_SA_JSON" ]; then
+            echo "::error::KEYSTORE_BASE64 and GOOGLE_PLAY_SERVICE_ACCOUNT_JSON secrets are required for Google Play upload."
+            exit 1
+          fi
+      - uses: actions/download-artifact@v4
+        with:
+          name: morndel-suite-${{ matrix.flavor }}
+          path: play-artifact
+      - name: Resolve optional R8 mapping file
+        id: map
+        run: |
+          if [ -f "play-artifact/MORNDEL-${{ matrix.cap }}-mapping.txt" ]; then
+            echo "path=play-artifact/MORNDEL-${{ matrix.cap }}-mapping.txt" >> "$GITHUB_OUTPUT"
+          else
+            echo "path=" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Upload ${{ matrix.cap }} AAB to Google Play (${{ inputs.play_track }})
+        uses: r0adkll/upload-google-play@v1.1.5
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON }}
+          packageName: ${{ matrix.pkg }}
+          releaseFiles: play-artifact/MORNDEL-${{ matrix.cap }}-v36.5.0-play-release.aab
+          tracks: ${{ inputs.play_track }}
+          releaseName: "36.5.0 (69)"
+          status: ${{ inputs.play_status }}
+          mappingFile: ${{ steps.map.outputs.path }}
+          whatsNewDirectory: distribution/whatsnew

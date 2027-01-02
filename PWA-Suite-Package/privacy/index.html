@@ -59,12 +59,12 @@ ul,ol{margin:0;padding-left:20px;color:var(--text-soft);display:flex;flex-direct
       <span class="badge muted">Effective: 30 December 2026</span>
     </div>
     <h1>MORNDEL Privacy Policy</h1>
-    <p>MORNDEL Suite (Android packages <code>uk.morndel.app</code>, <code>uk.morndel.audio</code>, <code>uk.morndel.plan</code>, <code>uk.morndel.studio</code>, <code>uk.morndel.games</code>, <code>uk.morndel.money</code>, <code>uk.morndel.reset</code> and web apps) is built to work privately on your own device. We do not require accounts, we do not run ads or analytics trackers, and we do not collect, store, sell, or share your personal data.</p>
+    <p>MORNDEL apps are built to work privately on your own device. We do not require accounts, run ads or trackers, or collect, sell, or share your personal data.</p>
   </section>
 
   <section class="card">
     <h2>1. Information We Collect</h2>
-    <p><strong>None.</strong> Everything you create in MORNDEL — tasks, schedules, alarms, budgets, notes, ideas maps, audio recordings, songs, and settings — stays strictly in local storage on your device (IndexedDB, localStorage, OPFS, or app-private files on Android). Optional vault locking encrypts your local data on your device using AES-256-GCM.</p>
+    <p><strong>None.</strong> Everything you create in MORNDEL — tasks, schedules, alarms, budgets, notes, ideas maps, audio recordings, songs, and settings — stays on your device. Optional vault locking encrypts your data locally.</p>
   </section>
 
   <section class="card">
@@ -73,7 +73,7 @@ ul,ol{margin:0;padding-left:20px;color:var(--text-soft);display:flex;flex-direct
     <ul>
       <li><strong>Live Radio &amp; Music Lookup:</strong> Connects directly to the public radio stream or audio metadata endpoint you select.</li>
       <li><strong>Optional Currency / Official Rate Refresh:</strong> Requests public exchange-rate or economic data only when you enable live updates.</li>
-      <li><strong>Optional Peer-to-Peer Sync:</strong> If you explicitly initiate a direct device-to-device sync, encrypted data transfers directly between your own devices.</li>
+      <li><strong>Optional Device Sync:</strong> If you choose to sync, your encrypted data transfers directly between your own devices.</li>
     </ul>
   </section>
 
@@ -81,11 +81,11 @@ ul,ol{margin:0;padding-left:20px;color:var(--text-soft);display:flex;flex-direct
     <h2>3. Device Permissions (Android &amp; Browser)</h2>
     <p>Permissions are used strictly for the features you turn on and never for background profiling or tracking:</p>
     <ul>
-      <li><strong>Alarms &amp; Notifications (<code>SCHEDULE_EXACT_ALARM</code>, <code>POST_NOTIFICATIONS</code>, <code>RECEIVE_BOOT_COMPLETED</code>, <code>WAKE_LOCK</code>, <code>VIBRATE</code>):</strong> Schedules and rings your alarms on time — including when the app is closed or after a device restart.</li>
-      <li><strong>Media Playback Service (<code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code>):</strong> Keeps radio, personal music, focus soundscapes, and alarm ringing active while the screen is off or you switch apps.</li>
-      <li><strong>Microphone (<code>RECORD_AUDIO</code>):</strong> Used only when you press voice capture, tune recognition, or studio recording. Audio is processed on-device and never uploaded to MORNDEL servers.</li>
-      <li><strong>Biometric Unlock (<code>USE_BIOMETRIC</code>):</strong> Used locally through Android BiometricPrompt / WebAuthn if you enable vault lock. Biometric data never leaves your device hardware.</li>
-      <li><strong>Coarse Location (<code>ACCESS_COARSE_LOCATION</code>, optional):</strong> Used only if you choose local-station filtering; never stored externally or shared.</li>
+      <li><strong>Alarms &amp; Notifications:</strong> Schedules and rings your alarms on time, including when the app is closed or after a device restart.</li>
+      <li><strong>Background Audio:</strong> Keeps radio, personal music, focus soundscapes, and alarms active while the screen is off or you switch apps.</li>
+      <li><strong>Microphone:</strong> Used only when you choose voice capture, tune recognition, or studio recording. Audio is processed on your device and never uploaded to MORNDEL.</li>
+      <li><strong>Biometric Unlock:</strong> Used only if you enable vault locking. Biometric data never leaves your device.</li>
+      <li><strong>Location (optional):</strong> Used only if you choose nearby-station filtering; never stored externally or shared.</li>
     </ul>
   </section>
 
@@ -101,12 +101,12 @@ ul,ol{margin:0;padding-left:20px;color:var(--text-soft);display:flex;flex-direct
 
   <section class="card">
     <h2>6. Contact</h2>
-    <p>Questions about this Privacy Policy or the <code>uk.morndel.app</code> Android release? Contact the developer at <a href="mailto:privacy@morndel.app">privacy@morndel.app</a> <em>(replace with your live support email before publishing to Google Play)</em>.</p>
+    <p>Questions about this Privacy Policy? Contact the developer at <a href="mailto:privacy@morndel.app">privacy@morndel.app</a>.</p>
   </section>
 
   <footer class="foot">
-    <span>MORNDEL · Package <code>uk.morndel.app</code></span>
-    <span>Suite v36.5.0 · Last updated 30 Dec 2026</span>
+    <span>MORNDEL</span>
+    <span>Last updated 2 Jan 2027</span>
   </footer>
 </main>
 </body>
